@@ -3,6 +3,7 @@
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import type { Project } from '#lib/types/index.ts';
 	import { portal } from '#lib/utils/portal.ts';
+	import { imageSrcset } from '#lib/utils/responsive.ts';
 
 	/**
 	 * A compact "Motion & screens" group: the motion clip beside a small grid of
@@ -91,7 +92,13 @@
 					onclick={() => show(shot)}
 					aria-label="View {shot.label}"
 				>
-					<img src={shot.src} alt="" loading="lazy" />
+					<img
+						src={shot.src}
+						srcset={imageSrcset(shot.src)}
+						sizes="(max-width: 600px) 50vw, 25vw"
+						alt=""
+						loading="lazy"
+					/>
 					<span class="caption">{shot.label}</span>
 					{#if more && i === tiles.length - 1}
 						<span class="more" aria-label="{more} more screens">+{more}</span>

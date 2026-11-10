@@ -193,7 +193,7 @@ input[type="number"] {
 /* Background Styles */
 
 .login {
-    background-image: url("../../assets/images/bg.png");
+    background-image: url("../../assets/images/bg.webp");
     height: 100%;
     background-position: center;
     background-size: cover;

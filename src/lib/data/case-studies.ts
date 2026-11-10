@@ -397,8 +397,8 @@ export const caseStudies: Project[] = [
 					'Left: the previous overview combined broad analytics with loan browsing. Right: the updated home screen brings available balance and core funding performance to the foreground.',
 				layout: 'row',
 				images: [
-					nikelPortal('before-dashboard.png', 'Earlier lender portal overview with funding analytics and available loan cards'),
-					nikelPortal('home-dashboard.png', 'Updated lender home with available balance, active funding and returns above available loans')
+					nikelPortal('before-dashboard.webp', 'Earlier lender portal overview with funding analytics and available loan cards'),
+					nikelPortal('home-dashboard.webp', 'Updated lender home with available balance, active funding and returns above available loans')
 				]
 			},
 			{
@@ -409,11 +409,11 @@ export const caseStudies: Project[] = [
 					'Five screens show the full path: review your balance, browse available loans, track funded loans by status and follow wallet activity.',
 				layout: 'wide',
 				images: [
-					nikelPortal('home-dashboard.png', 'Lender home dashboard with available balance, funding summary and loan list'),
-					nikelPortal('available-loans.png', 'Available loan cards with funding progress, interest rate and term'),
-					nikelPortal('portfolio-screen.png', 'Portfolio view with funded loans grouped by status'),
-					nikelPortal('portfolio-detail.png', 'Alternate funded-loan portfolio view with repayment progress'),
-					nikelPortal('mutation-screen.png', 'Mutation screen with balance summary and transaction history')
+					nikelPortal('home-dashboard.webp', 'Lender home dashboard with available balance, funding summary and loan list'),
+					nikelPortal('available-loans.webp', 'Available loan cards with funding progress, interest rate and term'),
+					nikelPortal('portfolio-screen.webp', 'Portfolio view with funded loans grouped by status'),
+					nikelPortal('portfolio-detail.webp', 'Alternate funded-loan portfolio view with repayment progress'),
+					nikelPortal('mutation-screen.webp', 'Mutation screen with balance summary and transaction history')
 				]
 			},
 			{

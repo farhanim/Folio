@@ -98,10 +98,11 @@
 		decoding="async"
 	/>
 	{#if project.preview}
+		<!-- No poster: the cover above already shows until this plays, and a poster
+			 would download on page load for every card (posters ignore lazy loading) -->
 		<video
 			bind:this={video}
 			src={project.preview.video}
-			poster={project.preview.poster}
 			muted
 			loop
 			playsinline

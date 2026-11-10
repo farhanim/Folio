@@ -22,7 +22,7 @@ export const nikel = {
 			<span><b class="k">3</b>core pages</span>
 			<span><b class="k">4</b>loan states</span>
 		</div>
-		${monitor('images/work/nikel-lender-portal/home-dashboard.png', 'left:700px;top:170px;width:820px')}
+		${monitor('images/work/nikel-lender-portal/home-dashboard.webp', 'left:700px;top:170px;width:820px')}
 		<div class="float art" style="left:1240px;top:520px;width:300px;transform:rotate(3deg)"><img src="images/work/nikel-lender-portal/image6.png" style="width:100%"></div>
 	</div>`
 };

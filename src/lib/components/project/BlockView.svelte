@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Block } from '#lib/types/index.ts';
 	import { reveal } from '#lib/utils/reveal.ts';
+	import { imageSrcset } from '#lib/utils/responsive.ts';
 	import PlatformTour from './PlatformTour.svelte';
 
 	/** Renders one content block of a project page. */
@@ -43,7 +44,16 @@
 			<div class="gallery">
 				{#each block.images as image, i (image.src)}
 					<figure class:wide={block.layout === 'stack' || wide(i, block.images.length)}>
-						<img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+						<img
+							src={image.src}
+							srcset={imageSrcset(image.src)}
+							sizes={block.layout === 'stack' || wide(i, block.images.length)
+								? '(max-width: 1023px) 100vw, 75vw'
+								: '(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 38vw'}
+							alt={image.alt}
+							loading="lazy"
+							decoding="async"
+						/>
 						{#if block.id === 'before-after'}
 							<figcaption>{i === 0 ? 'Previous version' : 'Updated design'}</figcaption>
 						{/if}

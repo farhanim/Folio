@@ -1296,7 +1296,7 @@
                       </div>
                       <div class="map-clip">
                         <div class="map-inner">
-                          <img src="assets/img/map-area.png" class="map-img" id="ran-map-img" alt="Indonesia">
+                          <img src="assets/img/map-area.webp" class="map-img" id="ran-map-img" alt="Indonesia">
                           <div id="ran-pins"></div>
                         </div>
                       </div>
@@ -1662,7 +1662,7 @@
                     </div>
                     <div class="col-md-6" style="padding:0 8px !important;">
                       <div class="d-flex justify-content-between align-items-center"><b style="font-size:12.5px;color:var(--navy)">Event Location</b><span class="text-muted small">click a pin to switch event</span></div>
-                      <div class="ev-map mt-1"><div class="map-clip map-mini"><div class="map-inner"><img src="assets/img/map-area.png" class="map-img" alt=""><div id="ev-pins"></div></div></div></div>
+                      <div class="ev-map mt-1"><div class="map-clip map-mini"><div class="map-inner"><img src="assets/img/map-area.webp" class="map-img" alt=""><div id="ev-pins"></div></div></div></div>
                       <div id="ev-loc-info" class="mt-2"></div>
                     </div>
                   </div>
@@ -5218,7 +5218,7 @@ function renderRanMap(p, region, techFilter) {
   var year = parseInt($('#year_dropdown').val(), 10), month = parseInt($('#ran_month').val(), 10);
 
   $('#ran-tech-rail .rail-circle').removeClass('active').filter(function () { return ($(this).data('tech') || '') == (techFilter || ''); }).addClass('active');
-  $('#ran-map-img').attr('src', mode == 'area' ? 'assets/img/map-area.png' : 'assets/img/map-regional.png');
+  $('#ran-map-img').attr('src', mode == 'area' ? 'assets/img/map-area.webp' : 'assets/img/map-regional.webp');
 
   // periods (rows of the tables)
   var periods = [];
