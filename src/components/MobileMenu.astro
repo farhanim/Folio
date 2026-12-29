@@ -17,7 +17,9 @@ interface Props {
 <dialog class="menu" aria-label="Menu" data-menu>
   <div class="bar">
     <Wordmark />
-    <button class="text-button" type="button" autofocus data-menu-close>close</button>
+    <button class="text-button" type="button" autofocus aria-label="close" data-menu-close>
+      <span class="roll"><span class="from" aria-hidden="true">menu</span><span class="to">close</span></span>
+    </button>
   </div>
   <SidebarContent section={Astro.props.section} sections={Astro.props.sections} />
 </dialog>
@@ -38,24 +40,84 @@ interface Props {
     border: 0;
     background: var(--color-paper);
     color: inherit;
-    opacity: 0;
+    /* Opens like a curtain, from the top bar down. */
+    clip-path: inset(0 0 100% 0);
     transition:
-      opacity calc(var(--t-base) * 2 / 3) var(--ease-exit),
-      display calc(var(--t-base) * 2 / 3) allow-discrete,
-      overlay calc(var(--t-base) * 2 / 3) allow-discrete;
+      clip-path var(--t-slow) var(--ease),
+      display var(--t-slow) allow-discrete,
+      overlay var(--t-slow) allow-discrete;
   }
   .menu[open] {
     display: flex;
     flex-direction: column;
-    opacity: 1;
+    clip-path: inset(0);
     transition:
-      opacity var(--t-base) var(--ease),
-      display var(--t-base) allow-discrete,
-      overlay var(--t-base) allow-discrete;
+      clip-path var(--t-panel) var(--ease),
+      display var(--t-panel) allow-discrete,
+      overlay var(--t-panel) allow-discrete;
   }
   @starting-style {
     .menu[open] {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  /* After a short delay, all items fade in up together. */
+  .menu :global(:is(.bio, nav > ul > li, .contact, .foot)) {
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity var(--t-base) var(--ease-exit),
+      translate var(--t-base) var(--ease-exit);
+  }
+  .menu[open] :global(:is(.bio, nav > ul > li, .contact, .foot)) {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--t-panel) var(--ease) var(--t-delay),
+      translate var(--t-panel) var(--ease) var(--t-delay);
+  }
+  @starting-style {
+    .menu[open] :global(:is(.bio, nav > ul > li, .contact, .foot)) {
       opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  /* "menu" rolls up into "close", and back. */
+  .roll {
+    display: grid;
+    justify-items: end;
+    overflow: hidden;
+  }
+  .roll > span {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--t-slow) var(--ease),
+      translate var(--t-slow) var(--ease);
+  }
+  .to,
+  .menu[open] .from {
+    opacity: 0;
+  }
+  .to {
+    translate: 0 100%;
+  }
+  .menu[open] .from {
+    translate: 0 -100%;
+  }
+  .menu[open] .to {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .menu[open] .from {
+      opacity: 1;
+      translate: 0 0;
+    }
+    .menu[open] .to {
+      opacity: 0;
+      translate: 0 100%;
     }
   }
   .bar {

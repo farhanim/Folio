@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { settle } from './helpers';
 
 const preview = (page: Page) => page.getByRole('dialog', { name: 'Playground preview' });
 const tile = (page: Page, name: string) => page.locator('#playground').getByRole('link', { name });
@@ -29,6 +30,7 @@ test('P2, P3, I4, I5: preview opens, steps with keys and buttons, and returns fo
   await expect(page).toHaveURL(/#pg-ipl-kavling-tools$/);
   await expect(preview(page).getByRole('heading', { name: 'IPL Kavling Tools' })).toBeFocused();
   await expect(preview(page)).toHaveCSS('opacity', '1');
+  await settle(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   if (test.info().project.name !== 'mobile') {

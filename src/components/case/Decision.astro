@@ -4,7 +4,7 @@ interface Props {
 }
 ---
 
-<div class="decision">
+<div class="decision" data-reveal>
   <p class="label">{Astro.props.label}</p>
   <div><slot /></div>
 </div>
@@ -12,7 +12,7 @@ interface Props {
 <style>
   .decision {
     grid-column: 1 / -1;
-    max-width: 40rem;
+    max-width: calc(40 * var(--u));
     padding-top: 0.75rem;
     border-top: 1px solid var(--color-rule);
     font-size: var(--fs-prose);

@@ -9,12 +9,12 @@ interface Props {
 const { title, entries } = Astro.props;
 ---
 
-<section>
-  <h2>{title}</h2>
+<section data-reveal-group>
+  <h2 data-reveal>{title}</h2>
   <ul role="list">
     {
       entries.map(({ year, role, place, href }) => (
-        <li>
+        <li data-reveal>
           <span class="year">{year}</span>
           <span class="role">{role}</span>
           {href ? (
@@ -52,7 +52,7 @@ const { title, entries } = Astro.props;
   }
   li {
     display: grid;
-    grid-template-columns: 6rem 1fr;
+    grid-template-columns: calc(6 * var(--u)) 1fr;
     column-gap: var(--gutter);
     padding-block: 0.5rem;
     border-top: 1px solid var(--color-rule);
@@ -75,7 +75,7 @@ const { title, entries } = Astro.props;
   }
   @media (min-width: 48rem) {
     li {
-      grid-template-columns: 6rem 2fr 1fr;
+      grid-template-columns: calc(6 * var(--u)) 2fr 1fr;
     }
     .place,
     a {

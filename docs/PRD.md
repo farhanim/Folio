@@ -114,7 +114,7 @@ If a WebGL piece is wanted later, make it a playground item that loads only when
 | G1 | Skip link is the first focusable element on every page |
 | G2 | Active nav item uses the accent colour and heavier weight, without shifting its neighbours |
 | G3 | On `/`, active nav follows the scroll position between work and playground |
-| G4 | Clock shows `Asia/Jakarta` time as "9:58pm, jakarta", updates each minute, and keeps its width reserved |
+| G4 | Clock shows `Asia/Jakarta` time as "9:58pm, indonesia", updates each minute, and keeps its width reserved |
 | G5 | Email click copies the address and shows "copied" for 2 seconds. If copying fails, open `mailto:` |
 | G6 | External links open in a new tab and announce "opens another site" to screen readers |
 | G7 | Footer has copyright and a "see grid" button (Ctrl+G) |
@@ -161,7 +161,7 @@ Blocks available in MDX: `Section`, `Media`, `MediaPair`, `Stats` (up to 3), `Qu
 
 | ID | Requirement |
 |---|---|
-| C1 | Sidebar replaces the bio with a section index that follows scroll |
+| C1 | Sidebar replaces the bio and contact links with a section index, nested under "work", that follows scroll. The mobile menu keeps the contact links |
 | C2 | Each project may set its own accent. It changes nav, labels, links and focus for that page |
 | C3 | Every media item can be enlarged and has a caption or a corner label |
 | C4 | On mobile, stats become rows: number left, text right |

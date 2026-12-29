@@ -1,10 +1,13 @@
 // A1, A2, I11: hover, focus or tap activates an object. The last one stays active.
+import { replay } from './replay';
+
 const board = document.querySelector<HTMLElement>('[data-board]');
 
 if (board) {
   const counter = board.querySelector('[data-board-counter]');
   const name = board.querySelector('[data-board-name]');
   const story = board.querySelector('[data-board-story]');
+  const text = board.querySelector<HTMLElement>('[data-board-text]');
   const objects = board.querySelectorAll<HTMLElement>('[data-object]');
 
   const activate = (object: HTMLElement) => {
@@ -13,6 +16,7 @@ if (board) {
     if (counter) counter.textContent = object.dataset.counter ?? '';
     if (name) name.textContent = object.dataset.name ?? '';
     if (story) story.textContent = object.dataset.story ?? '';
+    if (text) replay(text);
   };
 
   for (const object of objects) {
@@ -23,5 +27,3 @@ if (board) {
     object.addEventListener('click', () => activate(object));
   }
 }
-
-export {};

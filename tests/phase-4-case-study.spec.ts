@@ -1,17 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { settle } from './helpers';
 import { contrast } from '../src/contrast';
 
 const url = '/work/klika2c';
 const isMobile = () => test.info().project.name === 'mobile';
 async function index(page: Page) {
   if (isMobile()) await page.getByRole('button', { name: 'menu' }).click();
-  return page.getByRole('navigation', { name: 'Sections' });
+  return page.getByRole('list', { name: 'Sections' });
 }
 
 for (const slug of ['klika2c', 'renceng', 'silma', 'onefish']) {
   test(`${slug}: no violations, sideways scroll or skipped headings`, async ({ page }) => {
     await page.goto(`/work/${slug}`);
+    await settle(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
@@ -29,6 +31,46 @@ test('C1: the index replaces the bio and follows the scroll', async ({ page }) =
   await expect(page.locator('.bio')).toHaveCount(0);
   await page.locator('#borrower').evaluate((el) => el.scrollIntoView());
   await expect(page.locator('.shell > aside a[data-index-link][aria-current]')).toHaveText('borrower portal');
+});
+
+test('C1: sections sit between work and playground, without contact links', async ({ page }) => {
+  await page.goto(url);
+  const nav = isMobile() ? page.getByRole('dialog') : page.getByRole('complementary');
+  if (isMobile()) await page.getByRole('button', { name: 'menu' }).click();
+  const names = await nav.getByRole('navigation', { name: 'Primary' }).getByRole('link').allInnerTexts();
+  expect(names.map((name) => name.trim())).toEqual([
+    'work', 'context', 'problem', 'lender portal', 'borrower portal', 'back office', 'design system', 'reflection',
+    'playground', 'about',
+  ]);
+  await expect(nav.getByRole('link', { name: 'email' })).toHaveCount(isMobile() ? 1 : 0);
+});
+
+test('C1: nothing is active above the first section', async ({ page }) => {
+  await page.goto(url);
+  const active = page.locator('.shell > aside a[data-index-link][aria-current]');
+  await page.locator('#context').evaluate((el) => el.scrollIntoView());
+  await expect(active).toHaveText('context');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(active).toHaveCount(0);
+});
+
+test('an index click scrolls smoothly, or instantly with reduced motion', async ({ page }) => {
+  test.skip(isMobile(), 'same code, inside the menu');
+  const target = page.locator('#back-office');
+  const top = () => target.evaluate((el) => el.getBoundingClientRect().top);
+  const click = () =>
+    page.locator('.shell > aside a[data-index-link="back-office"]').evaluate((el) => {
+      (el as HTMLElement).click();
+      return window.scrollY;
+    });
+  await page.goto(url);
+  expect(await click()).toBeLessThan(200); // Still near the start right after the click.
+  await expect.poll(top, { timeout: 5000 }).toBeLessThan(100);
+  await expect(page).toHaveURL(/#back-office$/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/about');
+  await page.goto(url);
+  expect(await click()).toBeGreaterThan(1000);
 });
 
 test('C5: an index link moves focus to its section', async ({ page }) => {

@@ -11,10 +11,11 @@ if (dialog && opener) {
   dialog.addEventListener('close', () => opener.setAttribute('aria-expanded', 'false'));
   dialog.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
 
-  // In-page links such as /#playground do not reload, so close the menu for them.
-  for (const link of dialog.querySelectorAll('a[data-section], a[data-index-link]')) {
-    link.addEventListener('click', () => dialog.close());
-  }
+  // scripts/nav.ts closes the menu for links on this page. Links to another page leave it open, so
+  // it blends into that page. If the browser restores this page with Back, close it.
+  window.addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) dialog.close();
+  });
 
   // The sidebar takes over when a device is rotated or a window is widened.
   window.matchMedia('(min-width: 48rem)').addEventListener('change', ({ matches }) => {

@@ -18,7 +18,7 @@ const valid = [...new Set(projects.flatMap(({ data }) => data.disciplines))];
 </script>
 
 <div class="inline-filters"><Filters projects={projects} /></div>
-<ul class="list" role="list">
+<ul class="list" role="list" data-project-list>
   {projects.map((project, i) => <ProjectRow project={project} priority={i === 0} />)}
 </ul>
 <p class="sr-only" role="status" data-filter-status></p>
@@ -52,11 +52,8 @@ const valid = [...new Set(projects.flatMap(({ data }) => data.disciplines))];
   html[data-focus='communication'] [data-project]:not([data-disciplines~='communication']) {
     display: none;
   }
-  /* Rows that come back fade in. Only after a filter is used, so the first paint is never delayed. */
-  html[data-filtered] [data-project] {
-    transition: opacity var(--t-base) var(--ease);
-    @starting-style {
-      opacity: 0;
-    }
+  /* After a filter, the remaining rows rise into place. */
+  [data-replay] > [data-project] {
+    animation: rise var(--t-enter) var(--ease) backwards;
   }
 </style>

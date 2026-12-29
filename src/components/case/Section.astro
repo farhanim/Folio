@@ -11,8 +11,8 @@ const { id, label, heading } = Astro.props;
 ---
 
 <section id={id} tabindex="-1" data-index-section aria-labelledby={`${id}-heading`}>
-  <p class="label">{label}</p>
-  <h2 id={`${id}-heading`}>{heading}</h2>
+  <p class="label" data-reveal>{label}</p>
+  <h2 id={`${id}-heading`} data-reveal>{heading}</h2>
   <slot />
 </section>
 
@@ -24,7 +24,7 @@ const { id, label, heading } = Astro.props;
     margin-top: 6rem;
     padding-top: 1rem;
     border-top: 1px solid var(--color-rule);
-    scroll-margin-top: var(--header-h);
+    scroll-margin-top: calc(var(--header-h) + 2rem);
   }
   section:focus {
     outline: none;

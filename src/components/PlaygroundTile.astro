@@ -16,7 +16,7 @@ const picture = cover?.kind === 'image' ? cover.src : cover?.kind === 'video' ? 
 const href = picture ? (await getImage({ src: picture, format: 'webp' })).src : `#pg-${item.id}`;
 ---
 
-<li class="tile" id={`pg-${item.id}`}>
+<li class="tile" data-reveal="media" id={`pg-${item.id}`}>
   <div class="square">
     {cover && <Media item={cover} name={`${title} video`} sizes="(min-width: 72rem) 25vw, (min-width: 48rem) 35vw, 96vw" fill />}
     <span class="types" aria-hidden="true">{types.map((type) => <Chip tone="light">{type}</Chip>)}</span>
@@ -34,8 +34,14 @@ const href = picture ? (await getImage({ src: picture, format: 'webp' })).src : 
     position: relative;
     aspect-ratio: 1;
   }
-  .square > :global(.media) {
-    transition: opacity var(--t-base) var(--ease);
+  .square::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-paper);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-slow) var(--ease);
   }
   h3 {
     margin: 0.5rem 0 0;
@@ -62,6 +68,7 @@ const href = picture ? (await getImage({ src: picture, format: 'webp' })).src : 
   .types,
   .action {
     position: absolute;
+    z-index: 1;
     display: flex;
     gap: 0.25rem;
     opacity: 0;
@@ -82,14 +89,14 @@ const href = picture ? (await getImage({ src: picture, format: 'webp' })).src : 
     a {
       color: var(--color-accent);
     }
-    .square > :global(.media) {
-      opacity: 0.8;
+    .square::after {
+      opacity: 0.25;
     }
     .types,
     .action {
       opacity: 1;
       transform: none;
-      transition-duration: var(--t-base);
+      transition-duration: var(--t-slow);
       transition-timing-function: var(--ease);
     }
   }

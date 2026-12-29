@@ -1,7 +1,10 @@
 // I3, H4, H6: filters work from the URL. CSS in WorkList hides rows based on <html data-focus>.
+import { replay } from './replay';
+
 const root = document.documentElement;
 const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-focus-link]')];
 const rows = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+const list = document.querySelector<HTMLElement>('[data-project-list]');
 const status = document.querySelector<HTMLElement>('[data-filter-status]');
 
 function apply() {
@@ -20,8 +23,10 @@ function apply() {
 }
 
 function update() {
-  root.dataset.filtered = '';
   if (!apply()) return;
+  // Rows that were off screen may now be on it.
+  for (const row of rows) row.removeAttribute('data-waiting');
+  if (list) replay(list);
   const count = rows.filter((row) => row.checkVisibility()).length;
   if (status) status.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
 }
@@ -41,5 +46,3 @@ for (const link of links) {
 
 window.addEventListener('popstate', update);
 apply();
-
-export {};

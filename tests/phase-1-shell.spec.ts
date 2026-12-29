@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { settle } from './helpers';
 
 const isMobile = () => test.info().project.name === 'mobile';
 
@@ -73,15 +74,15 @@ test('G3: active item and label follow the scroll', async ({ page }) => {
   await expect(label).toHaveText('work');
 });
 
-test('G4: clock shows Jakarta time, ticks, and keeps its width', async ({ page }) => {
+test('G4: clock shows Indonesia time, ticks, and keeps its width', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-28T14:59:30Z') });
   await page.goto('/');
   const nav = await openNav(page);
   const clock = nav.locator('.clock');
-  await expect(clock).toHaveText('9:59pm, jakarta');
+  await expect(clock).toHaveText('9:59pm, indonesia');
   const before = await clock.boundingBox();
   await page.clock.runFor(31_000);
-  await expect(clock).toHaveText('10:00pm, jakarta');
+  await expect(clock).toHaveText('10:00pm, indonesia');
   expect((await clock.boundingBox())!.width).toBe(before!.width);
 });
 
@@ -146,7 +147,7 @@ test('mobile menu: focus stays inside, Esc and links close it', async ({ page })
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('button', { name: 'close' })).toBeFocused();
-  await expect(dialog).toHaveCSS('opacity', '1');
+  await settle(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab');
@@ -177,4 +178,16 @@ test.describe('without JavaScript', () => {
     }
     await expect(page.getByRole('button', { name: 'see grid' })).toBeHidden();
   });
+});
+
+test('text grows on wide windows, up to 1.4 times', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'sets its own window size');
+  await page.goto('/');
+  for (const [width, size] of [[1440, 13], [1920, 16.5], [2560, 18.2]] as const) {
+    await page.setViewportSize({ width, height: 1000 });
+    const actual = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
+    expect(actual).toBeCloseTo(size, 1);
+    const extra = () => document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    expect(await page.evaluate(extra)).toBeLessThanOrEqual(0);
+  }
 });

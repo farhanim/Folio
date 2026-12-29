@@ -1,12 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { settle } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/about');
 });
 
 test('no accessibility violations or sideways scroll', async ({ page }) => {
-  await page.waitForTimeout(1200); // Tiles have settled.
+  await settle(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
@@ -30,7 +31,7 @@ test('A1, A2, A5, I11: hover activates an object, and it stays active', async ({
 
 test('A4: a long story never moves the grid', async ({ page }) => {
   const last = page.locator('[data-object]').last();
-  await page.waitForTimeout(1200);
+  await settle(page);
   const before = await last.boundingBox();
   await page.locator('[data-object]').first().evaluate((el) => (el.dataset.story = 'word '.repeat(400)));
   await page.locator('[data-object]').first().focus();
@@ -42,7 +43,7 @@ test('A4: a long story never moves the grid', async ({ page }) => {
 
 test('desktop board matches the design system layout', async ({ page }) => {
   test.skip(test.info().project.name !== 'desktop');
-  await page.waitForTimeout(1200);
+  await settle(page);
   const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
   const panel = await box('[data-board-panel]');
   const tenth = await box('[data-object]:nth-child(11)');

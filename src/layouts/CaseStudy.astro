@@ -31,16 +31,16 @@ const share =
 >
   <article>
     <header>
-      <h1>{title}</h1>
-      <p class="summary">{summary}</p>
+      <h1 data-reveal>{title}</h1>
+      <p class="summary" data-reveal>{summary}</p>
     </header>
-    <div class="hero">
+    <div class="hero" data-reveal="media">
       <Media item={hero} name={`${title} video`} sizes="(min-width: 72rem) 77vw, (min-width: 48rem) 70vw, 96vw" priority enlarge fill />
     </div>
     <Facts facts={facts} />
     <slot />
   </article>
-  <a class="next" href={`/work/${next.id}`}>
+  <a class="next" data-reveal href={`/work/${next.id}`}>
     <span class="hint">next project</span>
     <span class="name">{next.data.title} →</span>
   </a>

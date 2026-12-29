@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { settle } from './helpers';
 
 const rows = (page: Page) => page.locator('[data-project]:visible');
 const filter = (page: Page, name: string) =>
@@ -28,6 +29,7 @@ test.describe('home', () => {
   test('desktop spans: full 12, pair 6 + 6, pair-wide 4 + 8, equal heights', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop');
     await page.goto('/');
+    await settle(page);
     const span = (n: number) => n * 79.53 + (n - 1) * 12;
     for (const [layout, spans] of Object.entries({ full: [12], pair: [6, 6], 'pair-wide': [4, 8] })) {
       const cells = await page.locator(`.frame.${layout}`).first().locator('.cell').all();
@@ -108,6 +110,7 @@ test('I8: video has no src in the HTML, plays in view, pauses off screen', async
 
 test('I9: a paused video stays paused after scrolling away and back', async ({ page }) => {
   await page.goto('/fixtures');
+  await settle(page);
   await page.getByRole('button', { name: 'Pause Alpha video' }).click();
   await expect(page).toHaveURL(/\/fixtures$/);
   await expect(page.getByRole('button', { name: 'Play Alpha video' })).toBeVisible();
@@ -123,6 +126,21 @@ test('I9: a paused video stays paused after scrolling away and back', async ({ p
   expect(await paused(page)).toBe(true);
   await page.getByRole('button', { name: 'Play Alpha video' }).click();
   await expect.poll(() => paused(page)).toBe(false);
+});
+
+test('the pause button works with a real pointer, coming from the hovered row', async ({ page }) => {
+  await page.goto('/fixtures');
+  await settle(page);
+  const row = rows(page).first();
+  const box = (await row.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + 40);
+  await page.waitForTimeout(400);
+  const button = (await row.locator('[data-video-toggle]').boundingBox())!;
+  await page.mouse.move(button.x + 12, button.y + 12, { steps: 8 });
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/fixtures$/);
+  await expect.poll(() => paused(page)).toBe(true);
 });
 
 test('a video that fails keeps its poster and offers play', async ({ page }) => {
@@ -157,6 +175,7 @@ test('no layout shift while media loads and with a long title', async ({ page })
       }),
   );
   expect(shift).toBeLessThan(0.02);
+  await settle(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 

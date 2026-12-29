@@ -97,6 +97,9 @@ interface Props {
     gap: 1.5rem var(--gutter);
     padding-top: 2rem;
   }
+  .preview[data-open] article {
+    animation: rise var(--t-enter) var(--ease) backwards;
+  }
   article[hidden] {
     display: none;
   }
@@ -122,7 +125,7 @@ interface Props {
   }
   .text p:last-child {
     margin: 0;
-    max-width: 40rem;
+    max-width: calc(40 * var(--u));
     font-size: var(--fs-prose);
     text-wrap: pretty;
   }
@@ -130,7 +133,7 @@ interface Props {
     .preview {
       /* Starts at the vertical hairline, so the sidebar stays in view. */
       left: calc(var(--rule-x) + 1px);
-      padding-left: calc(var(--gutter) / 2 - 1px);
+      padding-left: calc(var(--gutter) - 1px);
     }
   }
   @media (min-width: 72rem) {

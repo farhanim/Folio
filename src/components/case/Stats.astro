@@ -7,10 +7,10 @@ const { items } = Astro.props;
 if (items.length > 3) throw new Error('Stats takes up to 3 numbers');
 ---
 
-<ul class="stats" role="list">
+<ul class="stats" data-reveal-group role="list">
   {
     items.map(({ value, label }) => (
-      <li>
+      <li data-reveal>
         <span class="value">{value}</span> <span>{label}</span>
       </li>
     ))
@@ -28,7 +28,7 @@ if (items.length > 3) throw new Error('Stats takes up to 3 numbers');
   }
   li {
     display: grid;
-    grid-template-columns: 4rem 1fr;
+    grid-template-columns: calc(4 * var(--u)) 1fr;
     align-items: baseline;
   }
   .value {

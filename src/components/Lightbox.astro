@@ -32,9 +32,9 @@
     flex-direction: column;
     opacity: 1;
     transition:
-      opacity var(--t-base) var(--ease),
-      display var(--t-base) allow-discrete,
-      overlay var(--t-base) allow-discrete;
+      opacity var(--t-slow) var(--ease),
+      display var(--t-slow) allow-discrete,
+      overlay var(--t-slow) allow-discrete;
   }
   @starting-style {
     .lightbox[open] {
@@ -54,6 +54,9 @@
     flex: 1;
     min-height: 0;
     padding: var(--margin);
+  }
+  .lightbox[open] .stage {
+    animation: rise-media var(--t-panel) var(--ease) backwards;
   }
   .stage :global(img),
   .stage :global(video) {

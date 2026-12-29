@@ -21,10 +21,12 @@ for (const { data } of objects) {
 <div class="board" data-board>
   <div class="panel" role="status" data-board-panel>
     <p class="counter" data-board-counter>{total} items</p>
+    <div class="text" data-board-text>
     <p class="name" data-board-name>
       <span class="hover">Hover</span><span class="tap">Tap</span> an object to read its story
     </p>
     <p class="story" data-board-story></p>
+    </div>
   </div>
   {
     objects.map(({ data }, i) => (
@@ -80,6 +82,9 @@ for (const { data } of objects) {
   .panel p {
     margin: 0;
   }
+  .text[data-replay] {
+    animation: rise var(--t-panel) var(--ease) backwards;
+  }
   .counter {
     font-family: var(--font-title);
   }
@@ -109,7 +114,7 @@ for (const { data } of objects) {
     font: inherit;
     font-size: var(--fs-small);
     cursor: pointer;
-    animation: settle var(--t-slow) var(--ease) backwards;
+    animation: settle var(--t-enter) var(--ease) backwards;
     animation-delay: calc(var(--i) * var(--t-settle));
   }
   /* The blue is a layer that fades, so only opacity animates. */
@@ -149,7 +154,7 @@ for (const { data } of objects) {
   @keyframes settle {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(14px);
     }
   }
 

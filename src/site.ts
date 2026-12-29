@@ -4,7 +4,7 @@ export const site = {
   fullName: 'Farhan Ikhsan Maulidan',
   email: 'farhanorscops@gmail.com',
   bio: [
-    { lead: 'I’m Hans, a product designer based in Bogor, Indonesia.', rest: 'I turn interaction design into code.' },
+    { lead: 'I’m Hans, a product designer based in Indonesia.', rest: 'I turn interaction design into code.' },
     {
       lead: '',
       rest: 'Over the past 9+ years I’ve led design in retail, fintech and aquaculture at Warung Pintar, Fazz, eFishery and now Nikel. On the side I run Twonity, a small design and development studio.',

@@ -30,7 +30,7 @@ else if (image) item = { kind: 'image', src: image, alt: alt!, width, height };
 else throw new Error(`<Media> needs image, video with poster, or placeholder: ${caption}`);
 ---
 
-<figure>
+<figure data-reveal="media">
   <Media item={item} name={name} sizes="(min-width: 72rem) 77vw, (min-width: 48rem) 70vw, 96vw" enlarge />
   <figcaption>{caption}</figcaption>
 </figure>

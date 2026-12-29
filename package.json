@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "playwright test"
+    "test": "playwright test",
+    "final": "astro build && astro preview --port 4400 --open"
   },
   "repository": {
     "type": "git",

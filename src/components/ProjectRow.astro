@@ -18,8 +18,8 @@ const sizes = share.map(
 );
 ---
 
-<li class="row" data-project data-disciplines={disciplines.join(' ')}>
-  <div class:list={['frame', mediaLayout]}>
+<li class="row" data-reveal-group data-project data-disciplines={disciplines.join(' ')}>
+  <div class:list={['frame', mediaLayout]} data-reveal="media">
     {
       media.map((item, i) => (
         <div class="cell">
@@ -37,9 +37,9 @@ const sizes = share.map(
   </div>
   <div class="caption">
     {/* The link stretches over the whole row, so pause buttons are never nested in it. */}
-    <h3><a href={`/work/${project.id}`} aria-label={`${title}, case study`}>{title}</a></h3>
-    <p class="summary">{summary}</p>
-    <ul class="tags" aria-label="Tags">
+    <h3><a href={`/work/${project.id}`} aria-label={`${title}, case study`}><span class="title" data-reveal>{title}</span></a></h3>
+    <p class="summary" data-reveal>{summary}</p>
+    <ul class="tags" aria-label="Tags" data-reveal>
       {tags.map((tag) => <li>{tag}</li>)}
     </ul>
   </div>
@@ -61,8 +61,19 @@ const sizes = share.map(
     aspect-ratio: 21 / 9;
   }
   .cell {
+    position: relative;
     min-height: 0;
-    transition: opacity var(--t-base) var(--ease);
+  }
+  /* Lightens the media on hover. A veil, because fading the media itself would trap the pause
+     button below the row's link. */
+  .cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-paper);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-slow) var(--ease);
   }
   .full .cell {
     grid-column: 1 / -1;
@@ -98,6 +109,9 @@ const sizes = share.map(
     color: var(--color-ink);
     text-decoration: none;
     transition: color var(--t-base) var(--ease);
+  }
+  .title {
+    display: inline-block; /* The title moves, not the link, whose ::after must keep covering the row. */
   }
   a::after {
     content: '';
@@ -145,13 +159,13 @@ const sizes = share.map(
     .tags {
       color: var(--color-accent);
     }
-    .cell {
-      opacity: 0.8;
+    .cell::after {
+      opacity: 0.25;
     }
     .action {
       opacity: 1;
       transform: none;
-      transition-duration: var(--t-base);
+      transition-duration: var(--t-slow);
       transition-timing-function: var(--ease);
     }
   }
@@ -171,12 +185,12 @@ const sizes = share.map(
     }
     .summary {
       grid-column: 3 / span 4;
-      padding-top: 0.25rem; /* Lines the sans up with the larger serif. */
+      padding-top: calc(0.25 * var(--u)); /* Lines the sans up with the larger serif. */
     }
     .tags {
       grid-column: 7 / -1;
       align-self: start;
-      padding-top: 0.3125rem;
+      padding-top: calc(0.3125 * var(--u));
     }
   }
   @media (min-width: 72rem) {

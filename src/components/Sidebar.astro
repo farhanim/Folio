@@ -37,6 +37,34 @@ interface Props {
       overflow-y: auto;
     }
   }
+  @media (min-width: 48rem) {
+    /* Keeps text clear of the vertical hairline. */
+    .inner :global(.content) {
+      padding-right: var(--gutter);
+    }
+    /* A case study shows its sections instead. The mobile menu keeps the contact links. */
+    .inner :global(.in-case-study .contact) {
+      display: none;
+    }
+  }
+  /* Shared names let these glide between pages. The mobile menu has none, so names stay unique. */
+  @media (min-width: 48rem) {
+    .inner :global(a[data-section='work']) {
+      view-transition-name: menu-work;
+    }
+    .inner :global(a[data-section='playground']) {
+      view-transition-name: menu-playground;
+    }
+    .inner :global(a[data-section='about']) {
+      view-transition-name: menu-about;
+    }
+    .inner :global(ul[aria-label='Sections']) {
+      view-transition-name: menu-sections;
+    }
+    .inner :global(.contact) {
+      view-transition-name: menu-contact;
+    }
+  }
   @media (min-width: 48rem) and (max-width: 71.99rem) {
     .inner :global(.bio) {
       display: none;

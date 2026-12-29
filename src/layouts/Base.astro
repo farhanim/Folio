@@ -33,6 +33,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <!doctype html>
 <html lang="en" style={accent && `--color-accent:${accent}`}>
   <head>
+    {/* Inline, because Chrome can draw a page before it has read this rule from a stylesheet, and
+        then skips the blend. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -65,5 +68,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </div>
     <div class="rules" aria-hidden="true"></div>
     <GridOverlay />
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
   </body>
 </html>

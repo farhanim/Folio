@@ -59,6 +59,7 @@ Both are open source and stand in for the reference's fonts, which are unidentif
 | `nav` | 13px | 16px in menu | 400, 600 active | 24px row | Sans |
 | `small` | 12px | 12px | 400 | 1.4 | Sans |
 
+- Sizes above apply up to 1512px wide. On wider windows all text grows with the window, up to 1.4 times at 2117px, like the reference. Every size is a multiple of `--u`; margins and the top bar do not grow.
 - `body` in case studies goes up to 15px. 13px suits labels but is tiring for long reading.
 - Maximum text width: 6 columns.
 - First sentence of each case study section is `ink`, the rest `ink-2`.
@@ -114,11 +115,16 @@ Base unit 4px: `4, 8, 12, 16, 24, 32, 48, 64, 96`.
 | `--t-fast` | 120ms | Colour change |
 | `--t-base` | 200ms | Chips, hover |
 | `--t-slow` | 300ms | Preview, object cross-fade |
-| `--ease` | `cubic-bezier(0.2, 0, 0, 1)` | Everything entering |
+| `--t-panel` | 450ms | Mobile menu, page changes |
+| `--t-enter` | 900ms | Content rising into place |
+| `--t-delay` | 120ms | Pause before content or menu items enter |
+| `--ease` | `cubic-bezier(0.22, 1, 0.36, 1)` | Everything entering |
 | `--ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Everything leaving |
 
-- Animate only `opacity` and `transform`. Text colour is the one exception.
-- Entrance movement: 8px at most.
+- Animate only `opacity` and `transform` (including `translate` and `scale`). Exceptions: text colour, and `clip-path` for the mobile menu.
+- Entrance movement: 14px at most.
+- Content fades in while rising, after `--t-delay`, all at the same time: a project's media, title, description and tags move as one. Below the fold it enters once, when first reached.
+- Pages change with cross-document view transitions. Browsers without support just change page.
 - Exits run at two thirds of the entrance time.
 - No scroll-linked animation, parallax or bounce.
 
@@ -126,8 +132,8 @@ Base unit 4px: `4, 8, 12, 16, 24, 32, 48, 64, 96`.
 
 | Component | Anatomy | States |
 |---|---|---|
-| `NavLink` | Text, optional icon | rest `ink-3`, hover `ink`, active `accent` 600, focus ring |
-| `SectionIndex` | Nested links with a 1px left line | rest, active. Follows scroll |
+| `NavLink` | Text, optional icon | rest `ink-3`, hover `accent`, active `accent` 600, focus ring |
+| `SectionIndex` | Links nested under "work", with a 1px left line | rest, hover, active. Follows scroll, click scrolls smoothly |
 | `FilterLink` | Label + serif count | rest, hover, active |
 | `Clock` | Serif time + city | server placeholder, live |
 | `SoundToggle` | "sound" + on/off | off by default, on |
@@ -221,7 +227,7 @@ Rows are 187px with a 12px gap. Tablet: panel on top, then 4 square tiles per ro
   --t-fast: 120ms;
   --t-base: 200ms;
   --t-slow: 300ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
   --margin: 1rem;

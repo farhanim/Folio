@@ -34,19 +34,24 @@
   --t-stagger: 20ms;
   --t-settle: 60ms;
   --t-loader: 900ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-panel: 450ms;
+  --t-enter: 900ms;
+  --t-delay: 120ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
-  /* Type sizes, DESIGN_SYSTEM section 3 */
-  --fs-display: 1.875rem;
-  --fs-heading: 1.75rem;
-  --fs-stat: 1.75rem;
-  --fs-title: 1.25rem;
-  --fs-lede: 1.125rem;
-  --fs-body: 0.875rem;
-  --fs-prose: 0.9375rem;
-  --fs-nav: 1rem;
-  --fs-small: 0.75rem;
+  /* Type sizes, DESIGN_SYSTEM section 3. --u is 1rem up to 1512px (94.5rem) wide, then grows with
+     the window to 1.4rem. Use it for anything that must grow with the text. */
+  --u: clamp(1rem, 100vw / 94.5, 1.4rem);
+  --fs-display: calc(1.875 * var(--u));
+  --fs-heading: calc(1.75 * var(--u));
+  --fs-stat: calc(1.75 * var(--u));
+  --fs-title: calc(1.25 * var(--u));
+  --fs-lede: calc(1.125 * var(--u));
+  --fs-body: calc(0.875 * var(--u));
+  --fs-prose: calc(0.9375 * var(--u));
+  --fs-nav: calc(1 * var(--u));
+  --fs-small: calc(0.75 * var(--u));
 
   --margin: 1rem;
   --gutter: 0.75rem;
@@ -54,9 +59,9 @@
   --main-cols: 4;
   --header-h: 2.3125rem;
 
-  /* Middle of the gutter after the sidebar. For fixed, full-width elements. */
+  /* End of the sidebar's last column, one gutter before main. For fixed, full-width elements. */
   --rule-x: calc(
-    var(--margin) + (100% - 2 * var(--margin) + var(--gutter)) * 3 / var(--cols) - var(--gutter) / 2
+    var(--margin) + (100% - 2 * var(--margin) + var(--gutter)) * 3 / var(--cols) - var(--gutter)
   );
 }
 @media (min-width: 48rem) {
@@ -65,18 +70,18 @@
     --cols: 11;
     --main-cols: 8;
     --header-h: 3.25rem;
-    --fs-display: 2.5rem;
-    --fs-stat: 2.5rem;
-    --fs-lede: 1.25rem;
-    --fs-body: 0.8125rem;
-    --fs-nav: 0.8125rem;
+    --fs-display: calc(2.5 * var(--u));
+    --fs-stat: calc(2.5 * var(--u));
+    --fs-lede: calc(1.25 * var(--u));
+    --fs-body: calc(0.8125 * var(--u));
+    --fs-nav: calc(0.8125 * var(--u));
   }
 }
 @media (min-width: 72rem) {
   :root { --cols: 15; --main-cols: 12; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --t-fast: 0ms; --t-base: 0ms; --t-slow: 0ms; --t-stagger: 0ms; --t-settle: 0ms; --t-loader: 0ms; }
+  :root { --t-fast: 0ms; --t-base: 0ms; --t-slow: 0ms; --t-stagger: 0ms; --t-settle: 0ms; --t-loader: 0ms; --t-panel: 0ms; --t-enter: 0ms; --t-delay: 0ms; }
 }
 
 body {
@@ -117,7 +122,8 @@ body {
 }
 
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-#content:focus { outline: none; }
+#content:focus,
+[data-nav-section]:focus { outline: none; }
 
 /* The reserved gutter stops the page jumping when an open layer locks scrolling. */
 html { scrollbar-gutter: stable; }
@@ -202,3 +208,34 @@ html[data-preview-open] { overflow: hidden; }
     transform: translate(-50%, -50%);
   }
 }
+
+/* Entrance: after a short delay, content fades in while rising, all together. */
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+@keyframes rise-media {
+  from { opacity: 0; translate: 0 14px; scale: 0.985; }
+}
+[data-reveal] {
+  animation: rise var(--t-enter) var(--ease) var(--t-delay) backwards;
+}
+[data-reveal='media'] { animation-name: rise-media; }
+/* On the first visit, enter as the loader lifts. Until then the loader covers the content, so there is
+   no need to hide it, and the browser can paint it early. */
+html[data-loading] [data-reveal]:not([data-revealed]) {
+  animation-delay: calc(var(--t-loader) - var(--t-base));
+  animation-fill-mode: none;
+}
+[data-waiting][data-reveal] { animation: none; opacity: 0; }
+@media print {
+  [data-waiting][data-reveal] { opacity: 1; }
+}
+
+/* Pages blend into each other, while the side menu items glide to their new place. The
+   @view-transition rule itself is in the head of layouts/Base.astro. */
+::view-transition-group(*) {
+  animation-duration: var(--t-panel);
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(*) { animation-duration: var(--t-base); }
+::view-transition-new(*) { animation-duration: var(--t-panel); }

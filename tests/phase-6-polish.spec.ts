@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { settle } from './helpers';
 
 const pages = ['/', '/about', '/work/klika2c', '/work/silma'];
 
@@ -60,6 +61,7 @@ test('404 offers work and about', async ({ page }) => {
   expect(response!.status()).toBe(404);
   await expect(page.locator('#content').getByRole('link', { name: 'work' })).toBeVisible();
   await expect(page.locator('#content').getByRole('link', { name: 'about' })).toBeVisible();
+  await settle(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 

@@ -4,10 +4,10 @@ interface Props {
 }
 ---
 
-<ol class="layers">
+<ol class="layers" data-reveal-group>
   {
     Astro.props.items.map(({ title, body }) => (
-      <li>
+      <li data-reveal>
         <h3>{title}</h3>
         <p>{body}</p>
       </li>
@@ -18,7 +18,7 @@ interface Props {
 <style>
   .layers {
     grid-column: 1 / -1;
-    max-width: 40rem;
+    max-width: calc(40 * var(--u));
     margin: 0;
     padding: 0;
     counter-reset: layer;

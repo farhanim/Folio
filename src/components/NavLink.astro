@@ -29,15 +29,15 @@ const { label, href, section, current = false, external = false, copyEmail } = A
   .nav-link {
     display: inline-flex;
     align-items: center;
-    min-height: 1.5rem;
+    min-height: max(1.5rem, 1.5em);
     color: var(--color-ink-3);
     font-size: var(--fs-nav);
-    line-height: 1.5rem;
+    line-height: max(1.5rem, 1.5em);
     text-decoration: none;
-    transition: color var(--t-fast) var(--ease);
+    transition: color var(--t-base) var(--ease);
   }
   .nav-link:hover {
-    color: var(--color-ink);
+    color: var(--color-accent);
   }
   .nav-link[aria-current] {
     color: var(--color-accent);

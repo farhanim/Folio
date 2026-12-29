@@ -15,18 +15,18 @@ const playground = (await getCollection('playground')).sort((a, b) => a.data.ord
 
 <Base
   title="Hans, product designer"
-  description="Portfolio of Hans, a product designer based in Bogor, Indonesia."
+  description="Portfolio of Hans, a product designer based in Indonesia."
   label="work"
   section="work"
 >
   <Filters slot="actions" projects={projects} />
   <h1 class="sr-only">Hans, product designer</h1>
-  <section id="work" data-nav-section aria-labelledby="work-title">
+  <section id="work" tabindex="-1" data-nav-section aria-labelledby="work-title">
     <h2 id="work-title" class="sr-only">Work</h2>
     <WorkList projects={projects} />
   </section>
-  <section id="playground" data-nav-section aria-labelledby="playground-title">
-    <h2 id="playground-title">Playground</h2>
+  <section id="playground" tabindex="-1" data-nav-section aria-labelledby="playground-title">
+    <h2 id="playground-title" data-reveal>Playground</h2>
     <ul class="tiles" role="list">
       {playground.map((item) => <PlaygroundTile item={item} />)}
     </ul>
