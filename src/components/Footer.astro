@@ -1,0 +1,31 @@
+---
+import { site } from '../site';
+---
+
+<footer class="footer">
+  <p>© {new Date().getFullYear()} {site.fullName}</p>
+  <button class="text-button" type="button" aria-pressed="false" aria-keyshortcuts="Control+G" data-grid-toggle>
+    see grid <span class="keys">(ctrl+g)</span>
+  </button>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-ink-3);
+    font-size: var(--fs-small);
+  }
+  p {
+    margin: 0;
+  }
+  @media (pointer: coarse) {
+    .keys {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+// Shared by the desktop sidebar and the mobile menu.
+import type { CaseSection } from '../sections';
+import { externalLinks, primaryNav, site, type Section } from '../site';
+import Clock from './Clock.astro';
+import NavLink from './NavLink.astro';
+import SectionIndex from './SectionIndex.astro';
+import SoundToggle from './SoundToggle.astro';
+
+interface Props {
+  section?: Section;
+  sections?: CaseSection[];
+}
+
+const { section, sections } = Astro.props;
+---
+
+<div class="content">
+  {
+    sections ? (
+      <SectionIndex sections={sections} />
+    ) : (
+      <div class="bio">
+        {site.bio.map(({ lead, rest }) => (
+          <p>
+            {lead && <span class="lead">{lead}</span>} {rest}
+          </p>
+        ))}
+      </div>
+    )
+  }
+
+  <nav aria-label="Primary">
+    <ul>
+      {
+        primaryNav.map(({ id, href }) => (
+          <li>
+            <NavLink label={id} href={href} section={id} current={id === section} />
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="contact">
+    <ul>
+      <li>
+        <NavLink label="email" href={`mailto:${site.email}`} copyEmail={site.email} />
+        <span class="sr-only" role="status" data-copy-status></span>
+      </li>
+      {
+        externalLinks.map(({ label, href }) => (
+          <li>
+            {href ? <NavLink label={label} href={href} external /> : <span class="todo">TODO: {label}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="foot">
+    <Clock />
+    <SoundToggle />
+  </div>
+</div>
+
+<script>
+  import '../scripts/copy-email.ts';
+</script>
+
+<style>
+  .content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-block: 2rem 1rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bio p {
+    margin: 0 0 0.75rem;
+    text-wrap: pretty;
+  }
+  .bio p:last-child {
+    margin-bottom: 0;
+  }
+  .lead {
+    color: var(--color-ink);
+  }
+  .contact {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .todo {
+    font-size: var(--fs-nav);
+    line-height: 1.5rem;
+  }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    color: var(--color-ink-3);
+    font-size: var(--fs-small);
+  }
+</style>

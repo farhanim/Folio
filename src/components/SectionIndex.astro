@@ -1,0 +1,55 @@
+---
+import type { CaseSection } from '../sections';
+
+interface Props {
+  sections: CaseSection[];
+}
+---
+
+<nav aria-label="Sections">
+  <ul>
+    {
+      Astro.props.sections.map(({ id, label }) => (
+        <li>
+          <a href={`#${id}`} data-index-link={id}>
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--color-rule);
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 1.5rem;
+    margin-left: -1px;
+    padding-left: 0.75rem;
+    border-left: 1px solid transparent;
+    color: var(--color-ink-3);
+    font-size: var(--fs-nav);
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+  a[aria-current] {
+    border-color: currentColor;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  @media (pointer: coarse) {
+    a {
+      min-height: 2.75rem;
+    }
+  }
+</style>

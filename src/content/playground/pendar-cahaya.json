@@ -1,0 +1,39 @@
+{
+  "title": "Pendar Cahaya",
+  "types": [
+    "design",
+    "development"
+  ],
+  "caption": "A virtual exhibition for Museum Kebangkitan Nasional on the history of mental-health care in Indonesia.",
+  "order": 3,
+  "media": [
+    {
+      "kind": "image",
+      "src": "./media/muskitnas-1.webp",
+      "alt": "Opening screen of the online exhibition.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/muskitnas-2.webp",
+      "alt": "About the exhibition, with a film.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/muskitnas-3.webp",
+      "alt": "Recreation room with a quiz and puzzle.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/muskitnas-4.webp",
+      "alt": "Digital bibliography.",
+      "width": 1600,
+      "height": 1000
+    }
+  ]
+}

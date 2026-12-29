@@ -1,0 +1,36 @@
+---
+interface Props {
+  /** First sentence, set in darker ink. */
+  lead?: string;
+}
+
+const { lead } = Astro.props;
+---
+
+<div class="prose">
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</div>
+
+<style>
+  .prose {
+    grid-column: 1 / -1;
+    max-width: 40rem;
+    font-size: var(--fs-prose);
+    text-wrap: pretty;
+  }
+  .prose :global(p) {
+    margin: 0 0 0.75rem;
+  }
+  .prose :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .lead {
+    color: var(--color-ink);
+  }
+  @media (min-width: 72rem) {
+    .prose {
+      grid-column: 7 / span 5;
+    }
+  }
+</style>

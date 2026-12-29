@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Decision from '../../components/case/Decision.astro';
+import Media from '../../components/case/Figure.astro';
+import Layers from '../../components/case/Layers.astro';
+import MediaPair from '../../components/case/MediaPair.astro';
+import Prose from '../../components/case/Prose.astro';
+import Quote from '../../components/case/Quote.astro';
+import Section from '../../components/case/Section.astro';
+import Stats from '../../components/case/Stats.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length]! },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const blocks = { Section, Prose, Media, MediaPair, Stats, Quote, Decision, Layers };
+---
+
+<CaseStudy project={project} next={next}>
+  <Content components={blocks} />
+</CaseStudy>

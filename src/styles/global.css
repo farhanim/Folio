@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+/* Digits render in the serif, everywhere */
+@font-face {
+  font-family: 'Newsreader Numerals';
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+@theme static {
+  --color-paper: #fdfdfd;
+  --color-ink: #1a1a1a;
+  --color-ink-2: #5c5c5c;
+  --color-ink-3: #6b6b6b;
+  --color-rule: #d2d2d2;
+  --color-dot: #e2e2e2;
+  --color-tile: #f0f0f0;
+  --color-panel: #cfe8fe;
+  --color-chip: #373737;
+  --color-accent: #144870;
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+:root {
+  --font-ui: 'Newsreader Numerals', 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-title: 'Newsreader Variable', Georgia, serif;
+
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 300ms;
+  --t-stagger: 20ms;
+  --t-settle: 60ms;
+  --t-loader: 900ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Type sizes, DESIGN_SYSTEM section 3 */
+  --fs-display: 1.875rem;
+  --fs-heading: 1.75rem;
+  --fs-stat: 1.75rem;
+  --fs-title: 1.25rem;
+  --fs-lede: 1.125rem;
+  --fs-body: 0.875rem;
+  --fs-prose: 0.9375rem;
+  --fs-nav: 1rem;
+  --fs-small: 0.75rem;
+
+  --margin: 1rem;
+  --gutter: 0.75rem;
+  --cols: 4;
+  --main-cols: 4;
+  --header-h: 2.3125rem;
+
+  /* Middle of the gutter after the sidebar. For fixed, full-width elements. */
+  --rule-x: calc(
+    var(--margin) + (100% - 2 * var(--margin) + var(--gutter)) * 3 / var(--cols) - var(--gutter) / 2
+  );
+}
+@media (min-width: 48rem) {
+  :root {
+    --margin: 2rem;
+    --cols: 11;
+    --main-cols: 8;
+    --header-h: 3.25rem;
+    --fs-display: 2.5rem;
+    --fs-stat: 2.5rem;
+    --fs-lede: 1.25rem;
+    --fs-body: 0.8125rem;
+    --fs-nav: 0.8125rem;
+  }
+}
+@media (min-width: 72rem) {
+  :root { --cols: 15; --main-cols: 12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-base: 0ms; --t-slow: 0ms; --t-stagger: 0ms; --t-settle: 0ms; --t-loader: 0ms; }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font: 400 var(--fs-body)/1.5 var(--font-ui);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+}
+.shell > aside { display: none; }
+.shell > main { grid-column: 1 / -1; }
+
+@media (min-width: 48rem) {
+  .shell > aside {
+    display: block;
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+  .shell > main { grid-column: 4 / -1; }
+}
+
+/* Without JavaScript the menu cannot open, so the sidebar shows above the page instead. */
+@media (scripting: none) {
+  .shell > aside { display: block; grid-column: 1 / -1; }
+  @media (min-width: 48rem) {
+    .shell > aside { grid-column: 1 / span 3; }
+  }
+  [data-menu-open],
+  [data-grid-toggle] { display: none; }
+}
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+#content:focus { outline: none; }
+
+/* The reserved gutter stops the page jumping when an open layer locks scrolling. */
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]),
+html[data-preview-open] { overflow: hidden; }
+
+/* Hairlines: one under the top bar, one after the sidebar. They cross. */
+.rules::before,
+.rules::after {
+  content: '';
+  position: fixed;
+  z-index: 11;
+  background: var(--color-rule);
+  pointer-events: none;
+}
+.rules::before { top: calc(var(--header-h) - 1px); left: 0; right: 0; height: 1px; }
+@media (min-width: 48rem) {
+  .rules::after {
+    top: 0;
+    bottom: 0;
+    left: var(--rule-x);
+    width: 1px;
+  }
+}
+
+/* One 2px dot per column, every 40px down. */
+.dot-field { display: none; }
+@media (min-width: 48rem) {
+  .dot-field {
+    display: block;
+    position: fixed;
+    z-index: -1;
+    inset: 0 calc(var(--margin) - var(--gutter)) 0 var(--margin);
+    background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.5px);
+    background-size: calc(100% / var(--cols)) 40px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-chip);
+  color: var(--color-paper);
+}
+.skip-link:not(:focus) { opacity: 0; pointer-events: none; }
+
+.text-button {
+  min-height: 1.5rem;
+  min-width: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-3);
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+.text-button:hover { color: var(--color-ink); }
+.text-button[aria-pressed='true'] { color: var(--color-accent); }
+.text-button:disabled { color: var(--color-ink-3); cursor: default; }
+@media (pointer: coarse) {
+  /* Bigger tap area without a taller bar. */
+  .text-button { position: relative; }
+  .text-button::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 2.75rem);
+    height: 2.75rem;
+    transform: translate(-50%, -50%);
+  }
+}

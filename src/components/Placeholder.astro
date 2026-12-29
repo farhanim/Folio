@@ -1,0 +1,32 @@
+---
+// Stands in for an asset Hans still has to supply. Every build lists the ones left.
+interface Props {
+  name: string;
+  width: number;
+  height: number;
+}
+
+const { name, width, height } = Astro.props;
+if (import.meta.env.PROD) console.warn(`[placeholder] missing asset: ${name} (${width} × ${height})`);
+---
+
+<div class="placeholder">
+  <p>TODO: {name}<br />{width} × {height}</p>
+</div>
+
+<style>
+  .placeholder {
+    display: grid;
+    height: 100%;
+    place-items: center;
+    background: var(--color-tile);
+    color: var(--color-ink-2);
+    font-size: var(--fs-small);
+    text-align: center;
+  }
+  p {
+    margin: 0;
+    padding: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+</style>

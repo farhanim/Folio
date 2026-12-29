@@ -1,0 +1,39 @@
+{
+  "title": "Cyclone Coffee Ops",
+  "types": [
+    "concept",
+    "built with AI"
+  ],
+  "caption": "Orders, staff tasks, stock and cash for a small bottled-coffee business that used to run on chats and notes.",
+  "order": 2,
+  "media": [
+    {
+      "kind": "image",
+      "src": "./media/cycoffee-1.webp",
+      "alt": "Dashboard with cash balance and tasks that need action.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/cycoffee-2.webp",
+      "alt": "Orders, payments and tasks in one overview.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/cycoffee-3.webp",
+      "alt": "Point of sale with live stock and a cart.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/cycoffee-4.webp",
+      "alt": "Inventory of finished products and raw materials.",
+      "width": 1600,
+      "height": 1000
+    }
+  ]
+}

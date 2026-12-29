@@ -1,0 +1,20 @@
+---
+---
+
+<div class="pair"><slot /></div>
+
+<style>
+  .pair {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 2rem var(--gutter);
+  }
+  .pair > :global(figure) {
+    grid-column: auto;
+  }
+  @media (min-width: 48rem) {
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

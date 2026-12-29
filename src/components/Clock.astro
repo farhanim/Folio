@@ -1,0 +1,28 @@
+---
+---
+
+<p class="clock">
+  <span class="time" data-clock>--:--</span>, jakarta
+</p>
+
+<script>
+  import '../scripts/clock.ts';
+</script>
+
+<style>
+  .clock {
+    margin: 0;
+    /* Fits "12:58pm, jakarta", the widest value, so nothing beside it shifts. */
+    min-width: 8em;
+    white-space: nowrap;
+  }
+  .time {
+    font-family: var(--font-title);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (scripting: none) {
+    .clock {
+      visibility: hidden;
+    }
+  }
+</style>

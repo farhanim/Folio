@@ -1,0 +1,67 @@
+---
+title: SILMA
+summary: Paper-heavy state property procedures, turned into services ministry employees can request.
+disciplines: [product]
+tags: [government, web app]
+order: 3
+mediaLayout: pair-wide
+media:
+  - kind: image
+    src: ./media/silma/shot-4.webp
+    alt: A procurement request with its six approval steps.
+    keep: left
+    width: 1600
+    height: 1000
+  - kind: video
+    src: /media/silma.mp4
+    poster: ./media/silma/poster.png
+    alt: The camera moves through SILMA’s asset dashboard and request screens.
+    width: 960
+    height: 600
+hero:
+  kind: image
+  src: ./media/silma/shot-2.webp
+  alt: Dashboard with the value and condition of assets, and open requests per service.
+  label: dashboard
+  width: 1600
+  height: 1000
+facts:
+  type: Asset management, internal web app
+  team: 'TODO: team'
+  role: 'TODO: confirm role'
+  timeline: '2023'
+  tools: Laravel, Bootstrap 4, jQuery, DataTables
+draft: false
+---
+
+import plans from './media/silma/shot-3.webp';
+import detail from './media/silma/shot-4.webp';
+import register from './media/silma/shot-5.webp';
+
+<Section id="context" label="context" heading="Every chair, laptop and vehicle has to be accounted for">
+  <Prose lead="What a ministry owns is state property.">
+    It must be planned, procured, recorded, lent, moved and written off by the book. SILMA was built for the Directorate General of Culture, to turn those paper procedures into online requests.
+  </Prose>
+  <Media image={plans} alt="List of procurement plans with their status." caption="Procurement plans." />
+</Section>
+
+<Section id="workflow" label="workflow" heading="Every request leaves a trail an auditor can follow">
+  <Prose lead="Requests move through fixed steps: verify, assign, analyse, then accept or reject.">
+    Each step can carry a note, so the directorate can show who asked, who verified and which handover letter was signed.
+  </Prose>
+  <Media image={detail} alt="Request detail with a progress bar of six steps." caption="A request and its approval steps." />
+</Section>
+
+<Section id="scope" label="scope" heading="Four services share one asset register">
+  <Prose lead="Planning, procurement, borrowing and transfers all read from the same records.">
+    Labels with barcodes and QR codes connect each physical item to its entry.
+  </Prose>
+  <Stats
+    items={[
+      { value: '4', label: 'request services' },
+      { value: '4', label: 'user roles' },
+      { value: '9', label: 'asset-management modules' },
+    ]}
+  />
+  <Media image={register} alt="Asset register listing items with their details." caption="The asset register." />
+</Section>

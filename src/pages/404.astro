@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found, Hans" description="This page does not exist." label="not found">
+  <h1>This page does not exist</h1>
+  <p>Try <a href="/#work">work</a> or <a href="/about">about</a> instead.</p>
+</Base>
+
+<style>
+  h1 {
+    margin: 2rem 0 0.5rem;
+    color: var(--color-ink);
+    font: 300 var(--fs-display) / 1.1 var(--font-title);
+  }
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

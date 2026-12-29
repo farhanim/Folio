@@ -1,0 +1,116 @@
+---
+title: KlikA2C
+summary: Lender portal, borrower portal and back office for one lending marketplace.
+disciplines: [product]
+tags: [fintech, web app, design system]
+order: 1
+accent: '#264a9c'
+mediaLayout: full
+media:
+  - kind: video
+    src: /media/klika2c-home.mp4
+    poster: ./media/klika2c/home-poster.png
+    alt: A lender checks their balance, then browses loans to fund.
+    width: 1280
+    height: 548
+hero:
+  kind: video
+  src: /media/klika2c-lender.mp4
+  poster: ./media/klika2c/lender-poster.png
+  alt: A lender checks their balance, picks a batch of loans and opens one to read its details.
+  label: lender portal
+  width: 1280
+  height: 720
+facts:
+  type: Lending marketplace, web
+  team: Solo designer with product, engineering, credit and operations
+  role: UX designer
+  timeline: '2026'
+  tools: Figma
+draft: false
+---
+
+import platform from './media/klika2c/platform.webp';
+import journey from './media/klika2c/journey.webp';
+import lenderHome from './media/klika2c/anatomy-lender-home.webp';
+import portfolio from './media/klika2c/lender-portfolio.webp';
+import mutation from './media/klika2c/lender-mutation.webp';
+import borrowerPoster from './media/klika2c/borrower-poster.png';
+import simulation from './media/klika2c/anatomy-simulation.webp';
+import backofficePoster from './media/klika2c/backoffice-poster.png';
+import rules from './media/klika2c/rules.webp';
+import designSystem from './media/klika2c/design-system.webp';
+
+<Section id="context" label="context" heading="Three portals told one loan’s story three different ways">
+  <Prose lead="Lending runs on trust.">
+    A lender has to trust a number before moving money, a borrower has to trust that the cost they see is the cost they pay, and an analyst has to trust that every transfer landed.
+
+    I set out to design one product instead of three: one loan lifecycle, one design system and one language for money.
+  </Prose>
+  <Media image={platform} alt="Three portal screens above the flow of money from funding to repayment." caption="Funding moves from the lender to escrow, then to the borrower. Repayments flow back the same way." />
+</Section>
+
+<Section id="problem" label="problem" heading="Each person on a loan was let down in a different place">
+  <Prose lead="Lenders, borrowers and analysts share every loan.">
+    Each of them hit a different gap.
+  </Prose>
+  <Layers
+    items={[
+      { title: 'Lenders', body: 'Plenty of metrics but few answers. Charts went blank whenever a data source had no value.' },
+      { title: 'Across portals', body: 'Loans, statuses and amounts had different names, so the same loan read differently on every side.' },
+      { title: 'Borrowers', body: 'A new product meant starting again and re-entering details the platform already held.' },
+      { title: 'Operations', body: 'Partner and regulatory rules were applied by hand, case by case.' },
+    ]}
+  />
+  <Media image={journey} alt="Experience map with borrower, back office and lender lanes across five stages." caption="One loan across five stages and three lanes, with the opportunity each stage opened up." />
+</Section>
+
+<Section id="lender" label="lender portal" heading="Lead with what lenders can act on">
+  <Prose lead="Home now opens with the balance, top up and withdrawal.">
+    Performance and the funding limit follow. With batch funding on, a lender can fund a whole batch of loans or pick them one by one.
+  </Prose>
+  <Decision label="decision">
+    Balance before analytics. A lender’s first question is how much they can put to work, not how last quarter looked. The trade-off is fewer charts on Home.
+  </Decision>
+  <Media image={lenderHome} alt="Annotated lender home: balance, top up, performance, funding limit and batch funding." caption="Lender home, piece by piece." />
+  <MediaPair>
+    <Media image={portfolio} alt="Portfolio of funded loans, grouped by status and risk grade." caption="Portfolio by status and risk grade." />
+    <Media image={mutation} alt="Mutation log listing credits and debits for a period." caption="Every credit and debit, reconciled." />
+  </MediaPair>
+</Section>
+
+<Section id="borrower" label="borrower portal" heading="Show the full cost before asking for a single document">
+  <Prose lead="Borrowers apply in steps: amount and tenor, simulation, documents, then review and sign.">
+    Employer data prefills the account, so people do not type what the platform already knows.
+  </Prose>
+  <Media video="/media/klika2c-borrower.mp4" poster={borrowerPoster} name="KlikA2C borrower portal video" alt="A borrower chooses a loan product, sets the amount and tenor, then sees the repayment simulation." caption="Applying for a loan, from product choice to simulation." />
+  <Media image={simulation} alt="Annotated repayment simulation with totals and due date." caption="The repayment is simulated before any document is uploaded." />
+</Section>
+
+<Section id="back-office" label="back office" heading="Set a partner’s rules once and let them drive every loan">
+  <Prose lead="Payroll dates, billing cut-offs and retry policies became visible settings.">
+    Analysts validate borrowers, review loans, set up employers and watch money move through escrow in the same place.
+  </Prose>
+  <Media video="/media/klika2c-backoffice.mp4" poster={backofficePoster} name="KlikA2C back office video" alt="An analyst opens the loan list, reads a loan’s fees and repayment, then moves on to employers." caption="From the loan list to one loan’s detail." />
+  <Media image={rules} alt="Payroll calendar settings, transfer retry policy and supporting modules." caption="Failed transfers retry on a schedule, then hand over to a person." />
+</Section>
+
+<Section id="system" label="design system" heading="One system carries two surfaces with different densities">
+  <Prose lead="The portals and the back office share tokens, but not density.">
+    The portals use Geist and navy. The back office is tighter, in Inter and green, for people who work in tables all day.
+  </Prose>
+  <Stats
+    items={[
+      { value: '3', label: 'portals designed as one product' },
+      { value: '4', label: 'loan products: invoice, purchase order, employee loan and earned wage access' },
+      { value: '4', label: 'core back-office modules, plus 10 supporting ones' },
+    ]}
+  />
+  <Media image={designSystem} alt="Colours, type, risk grades, loan statuses and the loan card component." caption="Shared colour, type, status and card rules." />
+</Section>
+
+<Section id="reflection" label="reflection" heading="Shared definitions did more than any single screen">
+  <Prose lead="Once “available balance”, “outstanding” and “overdue” meant one thing everywhere, every screen got simpler.">
+    Next, I want to validate the product metrics with live data and take batch funding into usability testing.
+  </Prose>
+</Section>

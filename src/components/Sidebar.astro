@@ -1,0 +1,45 @@
+---
+import type { CaseSection } from '../sections';
+import type { Section } from '../site';
+import SidebarContent from './SidebarContent.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  section?: Section;
+  sections?: CaseSection[];
+}
+---
+
+<aside aria-label="Sidebar">
+  <div class="inner">
+    <div class="top"><Wordmark /></div>
+    <SidebarContent section={Astro.props.section} sections={Astro.props.sections} />
+  </div>
+</aside>
+
+<style>
+  .inner {
+    display: flex;
+    flex-direction: column;
+  }
+  .top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: var(--header-h);
+  }
+  @media (min-width: 48rem) {
+    .inner {
+      height: 100%;
+      /* Scrolls on short windows. The side padding keeps focus rings from being clipped. */
+      margin-inline: -0.5rem;
+      padding-inline: 0.5rem;
+      overflow-y: auto;
+    }
+  }
+  @media (min-width: 48rem) and (max-width: 71.99rem) {
+    .inner :global(.bio) {
+      display: none;
+    }
+  }
+</style>

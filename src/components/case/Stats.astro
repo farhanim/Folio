@@ -1,0 +1,53 @@
+---
+interface Props {
+  items: { value: string; label: string }[];
+}
+
+const { items } = Astro.props;
+if (items.length > 3) throw new Error('Stats takes up to 3 numbers');
+---
+
+<ul class="stats" role="list">
+  {
+    items.map(({ value, label }) => (
+      <li>
+        <span class="value">{value}</span> <span>{label}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .stats {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 1rem var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    align-items: baseline;
+  }
+  .value {
+    color: var(--color-ink);
+    font: 300 var(--fs-stat) / 1 var(--font-title);
+  }
+  @media (min-width: 48rem) {
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    li {
+      grid-template-columns: 1fr;
+      row-gap: 0.5rem;
+      align-content: start;
+    }
+  }
+  @media (min-width: 72rem) {
+    .stats {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

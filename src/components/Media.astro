@@ -1,0 +1,162 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import Chip from './Chip.astro';
+import PauseButton from './PauseButton.astro';
+import Placeholder from './Placeholder.astro';
+
+export type MediaItem = CollectionEntry<'work'>['data']['media'][number];
+
+interface Props {
+  item: MediaItem;
+  /** Used in the pause button's name. */
+  name: string;
+  /** The `sizes` attribute for the image. */
+  sizes: string;
+  /** Set on the likely LCP image only. */
+  priority?: boolean;
+  /** Take the height of the parent, which must then reserve the space. */
+  fill?: boolean;
+  /** Clicking opens the lightbox. The page must include <Lightbox />. */
+  enlarge?: boolean;
+}
+
+const { item, name, sizes, priority = false, fill = false, enlarge = false } = Astro.props;
+const picture =
+  item.kind === 'image' ? item.src : item.kind === 'video' ? item.poster : undefined;
+const full =
+  enlarge && picture
+    ? await getImage({ src: picture, format: 'avif', width: Math.min(picture.width, 1920) })
+    : undefined;
+---
+
+<div
+  class:list={['media', item.keep === 'left' && 'keep-left', enlarge && 'enlargeable']}
+  data-media
+  style={fill ? undefined : `aspect-ratio:${item.width}/${item.height}`}
+>
+  {item.kind === 'placeholder' && <Placeholder name={item.name} width={item.width} height={item.height} />}
+  {
+    picture && item.kind !== 'placeholder' && (
+      <Image
+        src={picture}
+        alt={item.alt}
+        format="avif"
+        widths={[480, 800, 1200, 1920].filter((width) => width <= picture.width)}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    )
+  }
+  {
+    item.kind === 'video' && (
+      <>
+        {/* No src here: scripts/video.ts adds it near the viewport. The poster carries the alt text. */}
+        <video
+          data-src={item.src}
+          data-av1={item.av1}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        />
+        <PauseButton name={name} />
+      </>
+    )
+  }
+  {
+    full && item.kind !== 'placeholder' && (
+      <button
+        class="enlarge"
+        type="button"
+        aria-label={`Enlarge: ${item.alt}`}
+        data-enlarge
+        data-full={full.src}
+        data-video={item.kind === 'video' ? item.src : undefined}
+        data-alt={item.alt}
+      />
+    )
+  }
+  {
+    item.label && (
+      <span class="corner">
+        <Chip tone="light">{item.label}</Chip>
+      </span>
+    )
+  }
+</div>
+
+<script>
+  import '../scripts/video.ts';
+</script>
+
+<style>
+  .media {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-tile);
+  }
+  .media[style] {
+    height: auto;
+  }
+  .media :global(img),
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  video {
+    opacity: 0;
+    transition: opacity var(--t-slow) var(--ease);
+  }
+  /* Shown from the first frame on; until then, and on failure, the poster stays. */
+  video[data-ready] {
+    opacity: 1;
+  }
+  .enlarge {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  /* Drawn inside the box, which clips anything outside it. */
+  .enlarge:focus-visible {
+    outline-offset: -4px;
+  }
+  .enlarge:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-paper);
+  }
+  @media (scripting: none) {
+    .enlarge {
+      display: none;
+    }
+  }
+  .keep-left :global(img),
+  .keep-left video {
+    object-position: left;
+  }
+  .corner {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+  }
+  /* Case study media have no action chip, so the label can clear the product's own header. */
+  .enlargeable .corner {
+    top: auto;
+    right: 0.625rem;
+    bottom: 0.625rem;
+    left: auto;
+  }
+</style>

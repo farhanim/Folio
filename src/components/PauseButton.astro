@@ -1,0 +1,60 @@
+---
+interface Props {
+  /** What the button controls, e.g. "KlikA2C video". */
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<button class="pause" type="button" aria-label={`Play ${name}`} data-name={name} data-state="paused" data-video-toggle>
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+    <path class="icon-play" d="M9 7v10l8-5z"></path>
+    <path class="icon-pause" d="M8 7h3v10H8zM13 7h3v10h-3z"></path>
+  </svg>
+</button>
+
+<style>
+  .pause {
+    position: absolute;
+    z-index: 2; /* Above the row's stretched link. */
+    bottom: 0.625rem;
+    left: 0.625rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: var(--color-chip);
+    color: var(--color-paper);
+    cursor: pointer;
+  }
+  svg {
+    display: block;
+  }
+  .pause[data-state='paused'] .icon-pause,
+  .pause[data-state='playing'] .icon-play {
+    display: none;
+  }
+  /* A paper ring inside the outline keeps focus visible on any image. */
+  .pause:focus-visible {
+    outline-offset: 2px;
+  }
+  .pause:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--color-paper);
+  }
+  @media (pointer: coarse) {
+    .pause::before {
+      content: '';
+      position: absolute;
+      inset: -0.625rem;
+    }
+  }
+  @media (scripting: none) {
+    .pause {
+      display: none;
+    }
+  }
+</style>

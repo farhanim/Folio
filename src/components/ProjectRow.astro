@@ -1,0 +1,196 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Chip from './Chip.astro';
+import Media from './Media.astro';
+
+interface Props {
+  project: Pick<CollectionEntry<'work'>, 'id' | 'data'>;
+  priority?: boolean;
+}
+
+const { project, priority = false } = Astro.props;
+const { title, summary, tags, mediaLayout, media, disciplines } = project.data;
+
+// Share of the viewport each item takes, so the browser picks the right file.
+const share = { full: [1], pair: [0.5, 0.5], 'pair-wide': [0.34, 0.66] }[mediaLayout];
+const sizes = share.map(
+  (part) => `(min-width: 72rem) ${Math.round(77 * part)}vw, (min-width: 48rem) ${Math.round(70 * part)}vw, ${Math.round(96 * part)}vw`,
+);
+---
+
+<li class="row" data-project data-disciplines={disciplines.join(' ')}>
+  <div class:list={['frame', mediaLayout]}>
+    {
+      media.map((item, i) => (
+        <div class="cell">
+          <Media
+            item={item}
+            name={media.length > 1 ? `${title} video ${i + 1}` : `${title} video`}
+            sizes={sizes[i]!}
+            priority={priority && i === 0}
+            fill
+          />
+        </div>
+      ))
+    }
+    <span class="action" aria-hidden="true"><Chip>read case study →</Chip></span>
+  </div>
+  <div class="caption">
+    {/* The link stretches over the whole row, so pause buttons are never nested in it. */}
+    <h3><a href={`/work/${project.id}`} aria-label={`${title}, case study`}>{title}</a></h3>
+    <p class="summary">{summary}</p>
+    <ul class="tags" aria-label="Tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+</li>
+
+<style>
+  .row {
+    position: relative;
+  }
+  .frame,
+  .caption {
+    display: grid;
+    grid-template-columns: repeat(var(--main-cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .frame {
+    position: relative;
+    grid-template-rows: minmax(0, 1fr);
+    aspect-ratio: 21 / 9;
+  }
+  .cell {
+    min-height: 0;
+    transition: opacity var(--t-base) var(--ease);
+  }
+  .full .cell {
+    grid-column: 1 / -1;
+  }
+  .pair .cell {
+    grid-column: span calc(var(--main-cols) / 2);
+  }
+  .pair-wide .cell:first-child {
+    grid-column: 1 / span var(--narrow);
+  }
+  .pair-wide .cell:nth-child(2) {
+    grid-column: calc(var(--narrow) + 1) / -1;
+  }
+  .pair-wide {
+    --narrow: 2;
+  }
+
+  .caption {
+    margin-top: 0.5rem;
+    row-gap: 0.25rem;
+  }
+  h3,
+  p,
+  .tags {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  h3 {
+    font: 300 var(--fs-title) / 1.25 var(--font-title);
+    text-wrap: balance;
+  }
+  a {
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color var(--t-base) var(--ease);
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .summary {
+    text-wrap: pretty;
+    transition: color var(--t-base) var(--ease);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+    padding: 0;
+    color: var(--color-ink-3);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    list-style: none;
+    transition: color var(--t-base) var(--ease);
+  }
+
+  .action {
+    position: absolute;
+    right: 0.625rem;
+    bottom: 0.625rem;
+    display: flex;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity calc(var(--t-base) * 2 / 3) var(--ease-exit),
+      transform calc(var(--t-base) * 2 / 3) var(--ease-exit);
+  }
+  .row:has(a:hover, a:focus-visible) {
+    a,
+    .summary,
+    .tags {
+      color: var(--color-accent);
+    }
+    .cell {
+      opacity: 0.8;
+    }
+    .action {
+      opacity: 1;
+      transform: none;
+      transition-duration: var(--t-base);
+      transition-timing-function: var(--ease);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .pair,
+    .pair-wide {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (min-width: 48rem) {
+    .pair-wide {
+      --narrow: 3;
+    }
+    h3 {
+      grid-column: 1 / span 2;
+    }
+    .summary {
+      grid-column: 3 / span 4;
+      padding-top: 0.25rem; /* Lines the sans up with the larger serif. */
+    }
+    .tags {
+      grid-column: 7 / -1;
+      align-self: start;
+      padding-top: 0.3125rem;
+    }
+  }
+  @media (min-width: 72rem) {
+    .pair-wide {
+      --narrow: 4;
+    }
+    h3 {
+      grid-column: 1 / span 3;
+    }
+    .summary {
+      grid-column: 4 / span 5;
+    }
+    .tags {
+      grid-column: 9 / span 4;
+    }
+  }
+</style>

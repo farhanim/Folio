@@ -1,0 +1,29 @@
+---
+interface Props {
+  /** Dark for actions, light for labels. */
+  tone?: 'dark' | 'light';
+}
+
+const { tone = 'dark' } = Astro.props;
+---
+
+<span class:list={['chip', tone]}><slot /></span>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding-inline: 0.5rem;
+    font-size: var(--fs-small);
+    white-space: nowrap;
+  }
+  .dark {
+    background: var(--color-chip);
+    color: var(--color-paper);
+  }
+  .light {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+</style>

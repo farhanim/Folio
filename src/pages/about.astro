@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.webp';
+import EntryList from '../components/EntryList.astro';
+import ObjectBoard from '../components/ObjectBoard.astro';
+import Base from '../layouts/Base.astro';
+import { education, experience, recognition } from '../profile';
+import { externalLinks, site } from '../site';
+
+const objects = (await getCollection('objects')).sort((a, b) => a.data.number - b.data.number);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.fullName,
+  alternateName: 'Hans',
+  jobTitle: 'Product designer',
+  url: Astro.site?.href,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bogor', addressCountry: 'ID' },
+  sameAs: externalLinks.filter(({ label, href }) => href && label !== 'resume').map(({ href }) => href),
+};
+---
+
+<Base
+  title="About Hans, product designer"
+  description="About Hans, a product designer based in Bogor, Indonesia."
+  label="about"
+  section="about"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(person).replaceAll('<', '\\u003c')} />
+  <h1 class="sr-only">About Hans</h1>
+  <div class="board"><ObjectBoard objects={objects} /></div>
+
+  <section class="bio">
+    <Image class="portrait" src={portrait} alt="Hans in a black zip-up sweater, looking at the camera." format="avif" widths={[400, 800]} sizes="(min-width: 72rem) 25vw, (min-width: 48rem) 35vw, 96vw" />
+    <div class="text">
+      <h2>Design the rules once, so a hundred screens can follow</h2>
+      <p class="lead">I’m Hans, a product designer based in Bogor, Indonesia, and open to working from anywhere.</p>
+      <p>Over the past 9+ years I’ve led design in retail, fintech and aquaculture. Along the way I’ve built design systems such as Renceng, replaced manual processes with internal tools, and grown a design team from zero to more than twelve designers.</p>
+      <p>These days I use AI tools to ship prototypes straight into the repo, so handoff takes hours instead of days.</p>
+    </div>
+  </section>
+
+  <EntryList title="Experience" entries={experience} />
+  <EntryList title="Education" entries={education} />
+  <EntryList title="Recognition" entries={recognition} />
+</Base>
+
+<style>
+  .board {
+    padding-top: 2rem;
+  }
+  .bio {
+    display: grid;
+    grid-template-columns: repeat(var(--main-cols), minmax(0, 1fr));
+    gap: 1.5rem var(--gutter);
+    margin-top: 6rem;
+  }
+  .bio :global(.portrait) {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    background: var(--color-tile);
+    object-fit: cover;
+  }
+  .text {
+    grid-column: 1 / -1;
+    max-width: 40rem;
+    font-size: var(--fs-prose);
+  }
+  h2 {
+    margin: 0 0 1.5rem;
+    color: var(--color-ink);
+    font: 300 var(--fs-heading) / 1.15 var(--font-title);
+    text-wrap: balance;
+  }
+  p {
+    margin: 0 0 0.75rem;
+    text-wrap: pretty;
+  }
+  .lead {
+    color: var(--color-ink);
+  }
+  @media (min-width: 48rem) {
+    .bio :global(.portrait) {
+      grid-column: 1 / span 4;
+    }
+    .text {
+      grid-column: 5 / -1;
+    }
+  }
+  @media (min-width: 72rem) {
+    .text {
+      grid-column: 7 / span 5;
+    }
+  }
+</style>

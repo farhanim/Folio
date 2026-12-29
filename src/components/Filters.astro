@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { disciplines } from '../disciplines';
+import FilterLink from './FilterLink.astro';
+
+interface Props {
+  projects: Pick<CollectionEntry<'work'>, 'id' | 'data'>[];
+}
+
+const { projects } = Astro.props;
+const path = Astro.url.pathname;
+const filters = disciplines
+  .map((name) => ({ name, count: projects.filter(({ data }) => data.disciplines.includes(name)).length }))
+  .filter(({ count }) => count > 0);
+---
+
+<nav class="filters" aria-label="Filter work">
+  <FilterLink label="all" count={projects.length} href={path} focus="" />
+  {filters.map(({ name, count }) => <FilterLink label={name} count={count} href={`${path}?focus=${name}`} focus={name} />)}
+</nav>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+</style>

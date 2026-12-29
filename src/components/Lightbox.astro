@@ -1,0 +1,65 @@
+---
+---
+
+<dialog class="lightbox" aria-label="Enlarged media" data-lightbox>
+  <div class="bar"><button class="text-button" type="button" data-lightbox-close>close</button></div>
+  <div class="stage" data-lightbox-stage></div>
+</dialog>
+
+<script>
+  import '../scripts/lightbox.ts';
+</script>
+
+<style>
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-paper);
+    color: inherit;
+    opacity: 0;
+    transition:
+      opacity calc(var(--t-base) * 2 / 3) var(--ease-exit),
+      display calc(var(--t-base) * 2 / 3) allow-discrete,
+      overlay calc(var(--t-base) * 2 / 3) allow-discrete;
+  }
+  .lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transition:
+      opacity var(--t-base) var(--ease),
+      display var(--t-base) allow-discrete,
+      overlay var(--t-base) allow-discrete;
+  }
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+    }
+  }
+  .bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    height: var(--header-h);
+    padding-inline: var(--margin);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .stage {
+    flex: 1;
+    min-height: 0;
+    padding: var(--margin);
+  }
+  .stage :global(img),
+  .stage :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Filters from '../components/Filters.astro';
+import Lightbox from '../components/Lightbox.astro';
+import PlaygroundTile from '../components/PlaygroundTile.astro';
+import Preview from '../components/Preview.astro';
+import WorkList from '../components/WorkList.astro';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const playground = (await getCollection('playground')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Hans, product designer"
+  description="Portfolio of Hans, a product designer based in Bogor, Indonesia."
+  label="work"
+  section="work"
+>
+  <Filters slot="actions" projects={projects} />
+  <h1 class="sr-only">Hans, product designer</h1>
+  <section id="work" data-nav-section aria-labelledby="work-title">
+    <h2 id="work-title" class="sr-only">Work</h2>
+    <WorkList projects={projects} />
+  </section>
+  <section id="playground" data-nav-section aria-labelledby="playground-title">
+    <h2 id="playground-title">Playground</h2>
+    <ul class="tiles" role="list">
+      {playground.map((item) => <PlaygroundTile item={item} />)}
+    </ul>
+  </section>
+  <Fragment slot="layer">
+    <Preview items={playground} />
+    <Lightbox />
+  </Fragment>
+</Base>
+
+<style>
+  section {
+    padding-top: 2rem;
+    scroll-margin-top: var(--header-h);
+  }
+  #playground {
+    margin-top: 4rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  #playground > h2 {
+    margin: 0 0 1.5rem;
+    color: var(--color-ink);
+    font: 300 var(--fs-heading) / 1.15 var(--font-title);
+  }
+  .tiles {
+    display: grid;
+    gap: 2rem var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

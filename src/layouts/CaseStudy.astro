@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Facts from '../components/Facts.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Media from '../components/Media.astro';
+import { sectionsOf } from '../sections';
+import Base from './Base.astro';
+
+interface Props {
+  project: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+}
+
+const { project, next } = Astro.props;
+const { title, summary, accent, hero, facts } = project.data;
+const picture = hero.kind === 'image' ? hero.src : hero.kind === 'video' ? hero.poster : undefined;
+const share =
+  picture && (await getImage({ src: picture, width: 1200, height: 630, fit: 'cover', format: 'jpg' }));
+---
+
+<Base
+  title={`${title}, case study by Hans`}
+  description={summary}
+  label={title}
+  crumb={{ label: 'work', href: '/#work' }}
+  section="work"
+  sections={sectionsOf(project.body)}
+  accent={accent}
+  image={share?.src}
+>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+    </header>
+    <div class="hero">
+      <Media item={hero} name={`${title} video`} sizes="(min-width: 72rem) 77vw, (min-width: 48rem) 70vw, 96vw" priority enlarge fill />
+    </div>
+    <Facts facts={facts} />
+    <slot />
+  </article>
+  <a class="next" href={`/work/${next.id}`}>
+    <span class="hint">next project</span>
+    <span class="name">{next.data.title} →</span>
+  </a>
+  <Lightbox />
+</Base>
+
+<style>
+  header {
+    display: grid;
+    grid-template-columns: repeat(var(--main-cols), minmax(0, 1fr));
+    gap: 0.5rem var(--gutter);
+    padding-block: 2rem;
+  }
+  h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--color-ink);
+    font: 300 var(--fs-display) / 1.1 var(--font-title);
+    text-wrap: balance;
+  }
+  .summary {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--color-ink);
+    font: 300 var(--fs-lede) / 1.25 var(--font-title);
+    text-wrap: pretty;
+  }
+  .hero {
+    aspect-ratio: 16 / 9;
+  }
+  .next {
+    display: block;
+    margin-top: 6rem;
+    padding-block: 1rem 2rem;
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color var(--t-base) var(--ease);
+  }
+  .next:hover {
+    color: var(--color-accent);
+  }
+  .hint {
+    display: block;
+    color: var(--color-accent);
+    font-size: var(--fs-small);
+  }
+  .name {
+    font: 300 var(--fs-heading) / 1.15 var(--font-title);
+  }
+  @media (min-width: 72rem) {
+    h1 {
+      grid-column: 1 / span 6;
+    }
+    .summary {
+      grid-column: 7 / span 5;
+    }
+  }
+</style>

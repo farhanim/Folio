@@ -1,0 +1,39 @@
+{
+  "title": "IPL Kavling Tools",
+  "types": [
+    "concept",
+    "built with AI"
+  ],
+  "caption": "A mobile web app for my housing area. The residents’ treasurer records monthly dues, tracks expenses and shares a cash report.",
+  "order": 1,
+  "media": [
+    {
+      "kind": "image",
+      "src": "./media/gpp-1.webp",
+      "alt": "Home screen with cash balance and collection progress.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/gpp-2.webp",
+      "alt": "Residents listed by plot, and one household’s payment history.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/gpp-3.webp",
+      "alt": "Recording a multi-month payment.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/gpp-4.webp",
+      "alt": "Transactions, and logging a staff advance.",
+      "width": 1600,
+      "height": 1000
+    }
+  ]
+}

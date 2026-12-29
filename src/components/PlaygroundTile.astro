@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Chip from './Chip.astro';
+import Media from './Media.astro';
+
+interface Props {
+  item: CollectionEntry<'playground'>;
+}
+
+const { item } = Astro.props;
+const { title, types, media } = item.data;
+const [cover] = media;
+const picture = cover?.kind === 'image' ? cover.src : cover?.kind === 'video' ? cover.poster : undefined;
+// Without JavaScript the tile opens its image.
+const href = picture ? (await getImage({ src: picture, format: 'webp' })).src : `#pg-${item.id}`;
+---
+
+<li class="tile" id={`pg-${item.id}`}>
+  <div class="square">
+    {cover && <Media item={cover} name={`${title} video`} sizes="(min-width: 72rem) 25vw, (min-width: 48rem) 35vw, 96vw" fill />}
+    <span class="types" aria-hidden="true">{types.map((type) => <Chip tone="light">{type}</Chip>)}</span>
+    <span class="action" aria-hidden="true"><Chip>quick look</Chip></span>
+  </div>
+  <h3><a href={href} data-preview-open={item.id}>{title}</a></h3>
+</li>
+
+<style>
+  .tile {
+    position: relative;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .square {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .square > :global(.media) {
+    transition: opacity var(--t-base) var(--ease);
+  }
+  h3 {
+    margin: 0.5rem 0 0;
+    font: 300 var(--fs-title) / 1.25 var(--font-title);
+  }
+  a {
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color var(--t-base) var(--ease);
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .types,
+  .action {
+    position: absolute;
+    display: flex;
+    gap: 0.25rem;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity calc(var(--t-base) * 2 / 3) var(--ease-exit),
+      transform calc(var(--t-base) * 2 / 3) var(--ease-exit);
+  }
+  .types {
+    top: 0.625rem;
+    left: 0.625rem;
+  }
+  .action {
+    right: 0.625rem;
+    bottom: 0.625rem;
+  }
+  .tile:has(a:hover, a:focus-visible) {
+    a {
+      color: var(--color-accent);
+    }
+    .square > :global(.media) {
+      opacity: 0.8;
+    }
+    .types,
+    .action {
+      opacity: 1;
+      transform: none;
+      transition-duration: var(--t-base);
+      transition-timing-function: var(--ease);
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+{
+  "title": "Derkei Security",
+  "types": [
+    "design",
+    "development"
+  ],
+  "caption": "A security company’s public website, joined to the system its staff use every day.",
+  "order": 6,
+  "media": [
+    {
+      "kind": "image",
+      "src": "./media/derkei-1.webp",
+      "alt": "Home page of the security company.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/derkei-2.webp",
+      "alt": "Vision and mission.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/derkei-3.webp",
+      "alt": "List of security services.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/derkei-4.webp",
+      "alt": "Home of the internal management system.",
+      "width": 1600,
+      "height": 1000
+    }
+  ]
+}

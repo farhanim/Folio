@@ -1,0 +1,63 @@
+---
+interface Props {
+  label: string;
+  href: string;
+  /** Lets scripts/nav.ts find links that follow the scroll position. */
+  section?: string;
+  current?: boolean;
+  external?: boolean;
+  copyEmail?: string;
+}
+
+const { label, href, section, current = false, external = false, copyEmail } = Astro.props;
+---
+
+<a
+  class="nav-link"
+  href={href}
+  data-section={section}
+  data-copy-email={copyEmail}
+  aria-current={current ? 'true' : undefined}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  ><span class="label" data-label={label}><span data-text>{label}</span></span>{
+    external && <span class="sr-only"> (opens another site)</span>
+  }</a
+>
+
+<style>
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    color: var(--color-ink-3);
+    font-size: var(--fs-nav);
+    line-height: 1.5rem;
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+  .nav-link[aria-current] {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  /* An invisible bold copy reserves the width, so turning active never moves a neighbour. */
+  .label {
+    display: inline-grid;
+  }
+  .label::after {
+    content: attr(data-label);
+    height: 0;
+    overflow: hidden;
+    font-weight: 600;
+    visibility: hidden;
+  }
+  @media (pointer: coarse) {
+    .nav-link {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+</style>

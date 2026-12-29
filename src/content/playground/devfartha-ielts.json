@@ -1,0 +1,33 @@
+{
+  "title": "Devfartha IELTS",
+  "types": [
+    "design",
+    "development"
+  ],
+  "caption": "Cambridge-style IELTS practice with official timing and instant band estimates.",
+  "order": 4,
+  "media": [
+    {
+      "kind": "image",
+      "src": "./media/ielts-course-2.webp",
+      "alt": "Learner dashboard with a welcome message.",
+      "width": 1600,
+      "height": 1000,
+      "keep": "left"
+    },
+    {
+      "kind": "image",
+      "src": "./media/ielts-course-3.webp",
+      "alt": "Catalogue of practice tests.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/ielts-course-4.webp",
+      "alt": "Exam mode with a reading passage beside its questions.",
+      "width": 1600,
+      "height": 1000
+    }
+  ]
+}

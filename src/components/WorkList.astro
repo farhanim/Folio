@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Filters from './Filters.astro';
+import ProjectRow from './ProjectRow.astro';
+
+interface Props {
+  projects: Pick<CollectionEntry<'work'>, 'id' | 'data'>[];
+}
+
+const { projects } = Astro.props;
+const valid = [...new Set(projects.flatMap(({ data }) => data.disciplines))];
+---
+
+{/* Runs before the rows paint, so opening a filtered URL directly never flashes the full list. */}
+<script is:inline define:vars={{ valid }}>
+  const focus = new URLSearchParams(location.search).get('focus');
+  if (valid.includes(focus)) document.documentElement.dataset.focus = focus;
+</script>
+
+<div class="inline-filters"><Filters projects={projects} /></div>
+<ul class="list" role="list">
+  {projects.map((project, i) => <ProjectRow project={project} priority={i === 0} />)}
+</ul>
+<p class="sr-only" role="status" data-filter-status></p>
+
+<script>
+  import '../scripts/filter.ts';
+</script>
+
+<style>
+  .list {
+    display: grid;
+    row-gap: 4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* From tablet up the filters sit in the top bar instead. */
+  .inline-filters {
+    margin-bottom: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .inline-filters {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  html[data-focus='product'] [data-project]:not([data-disciplines~='product']),
+  html[data-focus='brand'] [data-project]:not([data-disciplines~='brand']),
+  html[data-focus='communication'] [data-project]:not([data-disciplines~='communication']) {
+    display: none;
+  }
+  /* Rows that come back fade in. Only after a filter is used, so the first paint is never delayed. */
+  html[data-filtered] [data-project] {
+    transition: opacity var(--t-base) var(--ease);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+</style>

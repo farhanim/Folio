@@ -1,0 +1,71 @@
+---
+import type { CaseSection } from '../sections';
+import type { Section } from '../site';
+import SidebarContent from './SidebarContent.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  section?: Section;
+  sections?: CaseSection[];
+}
+---
+
+<button class="text-button" type="button" aria-haspopup="dialog" aria-expanded="false" data-menu-open>
+  menu
+</button>
+
+<dialog class="menu" aria-label="Menu" data-menu>
+  <div class="bar">
+    <Wordmark />
+    <button class="text-button" type="button" autofocus data-menu-close>close</button>
+  </div>
+  <SidebarContent section={Astro.props.section} sections={Astro.props.sections} />
+</dialog>
+
+<script>
+  import '../scripts/menu.ts';
+</script>
+
+<style>
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0 var(--margin);
+    overflow-y: auto;
+    border: 0;
+    background: var(--color-paper);
+    color: inherit;
+    opacity: 0;
+    transition:
+      opacity calc(var(--t-base) * 2 / 3) var(--ease-exit),
+      display calc(var(--t-base) * 2 / 3) allow-discrete,
+      overlay calc(var(--t-base) * 2 / 3) allow-discrete;
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transition:
+      opacity var(--t-base) var(--ease),
+      display var(--t-base) allow-discrete,
+      overlay var(--t-base) allow-discrete;
+  }
+  @starting-style {
+    .menu[open] {
+      opacity: 0;
+    }
+  }
+  .bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    margin-inline: calc(var(--margin) * -1);
+    padding-inline: var(--margin);
+    border-bottom: 1px solid var(--color-rule);
+  }
+</style>

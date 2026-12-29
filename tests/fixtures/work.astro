@@ -1,0 +1,57 @@
+---
+// Served at /fixtures in test builds only.
+import Filters from '../../src/components/Filters.astro';
+import WorkList from '../../src/components/WorkList.astro';
+import Base from '../../src/layouts/Base.astro';
+import type { Discipline } from '../../src/disciplines';
+import clip from './clip.webm?url';
+import poster from './poster.png';
+
+const facts = { type: '', team: '', role: '', timeline: '', tools: '' };
+const size = { width: 640, height: 274 };
+const video = (src: string) => ({ kind: 'video' as const, src, poster, alt: 'A square slides across.', ...size });
+const common = {
+  summary: 'Sample summary.',
+  tags: ['one', 'two'],
+  order: 1,
+  facts,
+  draft: false,
+  hero: { kind: 'placeholder' as const, name: 'hero.png', width: 1920, height: 1080 },
+};
+
+const projects = [
+  {
+    id: 'alpha',
+    data: { ...common, title: 'Alpha', disciplines: ['product'] as Discipline[], mediaLayout: 'full' as const, media: [video(clip)] },
+  },
+  {
+    id: 'beta',
+    data: {
+      ...common,
+      title: 'Beta, a project with a very long title that has to wrap onto a second line',
+      disciplines: ['brand', 'product'] as Discipline[],
+      mediaLayout: 'pair' as const,
+      media: [video(clip), { kind: 'image' as const, src: poster, alt: 'A square.', label: 'poster', ...size }],
+    },
+  },
+  {
+    id: 'gamma',
+    data: {
+      ...common,
+      title: 'Gamma',
+      disciplines: ['brand'] as Discipline[],
+      mediaLayout: 'pair-wide' as const,
+      media: [video('/missing.webm'), video(clip)],
+    },
+  },
+];
+---
+
+<Base title="Fixtures" description="Test page." label="work" section="work">
+  <Filters slot="actions" projects={projects} />
+  <h1 class="sr-only">Fixtures</h1>
+  <section id="work" data-nav-section aria-labelledby="t">
+    <h2 id="t" class="sr-only">Work</h2>
+    <WorkList projects={projects} />
+  </section>
+</Base>

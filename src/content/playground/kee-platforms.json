@@ -1,0 +1,38 @@
+{
+  "title": "Kee Platforms",
+  "types": [
+    "development"
+  ],
+  "caption": "Front-end for a credit-infrastructure startup’s company and product site.",
+  "order": 5,
+  "media": [
+    {
+      "kind": "image",
+      "src": "./media/kee-platforms-4.webp",
+      "alt": "Diagram of the partnership network.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/kee-platforms-1.webp",
+      "alt": "Home page headline about lending with AI.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/kee-platforms-2.webp",
+      "alt": "Capabilities of the Kee2Credit platform.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "kind": "image",
+      "src": "./media/kee-platforms-3.webp",
+      "alt": "Credit products for small businesses.",
+      "width": 1600,
+      "height": 1000
+    }
+  ]
+}

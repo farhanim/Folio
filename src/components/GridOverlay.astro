@@ -1,0 +1,47 @@
+---
+const bands = Array.from({ length: 15 }, (_, i) => i);
+---
+
+<div class="overlay" aria-hidden="true" data-grid-overlay>
+  {bands.map((i) => <span style={`--i:${i}`} />)}
+</div>
+
+<script>
+  import '../scripts/overlay.ts';
+</script>
+
+<style>
+  .overlay {
+    position: fixed;
+    z-index: 20;
+    inset: 0 var(--margin);
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  span {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform calc(var(--t-slow) * 2 / 3) var(--ease-exit);
+    transition-delay: calc(var(--i) * var(--t-stagger));
+  }
+  .overlay[data-visible] span {
+    transform: scaleY(1);
+    transition-duration: var(--t-slow);
+    transition-timing-function: var(--ease);
+  }
+  /* Narrower grids have fewer columns, so drop the spare bands. */
+  @media (max-width: 47.99rem) {
+    span:nth-child(n + 5) {
+      display: none;
+    }
+  }
+  @media (min-width: 48rem) and (max-width: 71.99rem) {
+    span:nth-child(n + 12) {
+      display: none;
+    }
+  }
+</style>

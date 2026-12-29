@@ -1,0 +1,80 @@
+---
+import type { CaseSection } from '../sections';
+import type { Section } from '../site';
+import MobileMenu from './MobileMenu.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  label: string;
+  crumb?: { label: string; href: string };
+  section?: Section;
+  sections?: CaseSection[];
+}
+
+const { label, crumb, section, sections } = Astro.props;
+---
+
+<div class="top-bar">
+  <div class="mobile"><Wordmark /></div>
+  <p class="label">
+    {crumb && <><a href={crumb.href}>{crumb.label}</a> / </>}<span data-section-label>{label}</span>
+  </p>
+  <div class="actions"><slot /></div>
+  <div class="mobile end"><MobileMenu section={section} sections={sections} /></div>
+</div>
+
+<script>
+  import '../scripts/nav.ts';
+</script>
+
+<style>
+  .top-bar {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: var(--header-h);
+    margin-inline: calc(var(--margin) * -1);
+    padding-inline: var(--margin);
+    background: color-mix(in srgb, var(--color-paper) 85%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .label {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--fs-body);
+  }
+  .label a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    color: var(--color-ink-3);
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .label a:hover {
+    color: var(--color-ink);
+  }
+  .actions {
+    display: none;
+  }
+  .end {
+    justify-self: end;
+  }
+  @media (min-width: 48rem) {
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-left: 0;
+      padding-left: 0;
+    }
+    .mobile {
+      display: none;
+    }
+    .actions {
+      display: block;
+    }
+  }
+</style>
